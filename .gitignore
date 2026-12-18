@@ -1,0 +1,23 @@
+# ---- 可重新生成的综合 / 布局布线产物（体积大，且 .pr 常 >100MB）----
+CPU_Liet2_138K/impl/
+CPU_Liet2_138K/src/hdmi/impl/
+CPU_Liet2_138K/.gowin_mcp/
+CPU_Liet2_138K/.user/
+CPU_Liet2_138K/prj/
+*.pr
+*.fs
+*.vg
+*.db
+*.binx
+*.sbit
+
+# ---- 仿真编译产物 ----
+*.vvp
+*.vcd
+*.fst
+obj_dir/
+
+# ---- 编译 / 运行中间产物 ----
+CC/target/
+*.pyc
+__pycache__/

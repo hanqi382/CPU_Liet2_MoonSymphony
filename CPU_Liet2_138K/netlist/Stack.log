@@ -1,0 +1,72 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.60+51 (git sha1 64a933d77-dirty, clang++ 18.1.2-wasi-sdk -O3)
+
+-- Running command `read_verilog -sv -formal -overwrite "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v"
+hierarchy -check -top Stack
+design -reset-vlog; proc; opt_clean;
+write_json "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/netlist/Stack.json"
+' --
+
+1. Executing Verilog-2005 frontend: /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v
+Parsing formal SystemVerilog input from `/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v' to AST representation.
+verilog frontend filename /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v
+Generating RTLIL representation for module `\Stack'.
+Warning: Replacing memory \Stackfile with list of registers. See /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:21
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \Stack
+
+2.2. Analyzing design hierarchy..
+Top module:  \Stack
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:27$24 in module Stack.
+Marked 1 switch rules as full_case in process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:27$24 in module Stack.
+Marked 5 switch rules as full_case in process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:13$3 in module Stack.
+Removed a total of 1 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 3 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst in `\Stack.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:13$3'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~6 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\Stack.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:27$24'.
+     1/1: $1$mem2reg_rd$\Stackfile$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:27$2_DATA[31:0]$26
+Creating decoders for process `\Stack.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:13$3'.
+     1/265: $4$mem2reg_wr$\Stackfile$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:21$1_ADDR[7:0]$19
+     2/265: $4$mem2reg_wr$\Stackfile$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:21$1_DATA[31:0]$20
+     3/265: $3$mem2reg_wr$\Stackfile$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:21$1_DATA[31:0]$17
+     4/265: $3$mem2reg_wr$\Stackfile$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:21$1_ADDR[7:0]$16
+     5/265: $2$mem2reg_wr$\Stackfile$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:21$1_DATA[31:0]$11
+     6/265: $2$mem2reg_wr$\Stackfile$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:21$1_ADDR[7:0]$10
+     7/265: $1$mem2reg_wr$\Stackfile$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:21$1_DATA[31:0]$7
+     8/265: $1$mem2reg_wr$\Stackfile$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:21$1_ADDR[7:0]$6
+     9/265: $0\Stackfile[255][31:0]
+    10/265: $0\Stackfile[254][31:0]
+    11/265: $0\Stackfile[253][31:0]
+    12/265: $0\Stackfile[252][31:0]
+    13/265: $0\Stackfile[251][31:0]
+    14

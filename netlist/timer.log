@@ -1,0 +1,55 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.60+51 (git sha1 64a933d77-dirty, clang++ 18.1.2-wasi-sdk -O3)
+
+-- Running command `read_verilog -sv -formal -overwrite "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v"
+hierarchy -check -top timer
+design -reset-vlog; proc; opt_clean;
+write_json "/f/project/FPGA/CPU_Liet2_138K/netlist/timer.json"
+' --
+
+1. Executing Verilog-2005 frontend: /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v
+Parsing formal SystemVerilog input from `/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v' to AST representation.
+verilog frontend filename /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v
+Generating RTLIL representation for module `\timer'.
+Warning: Replacing memory \tick_d with list of registers. See /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:122
+Warning: Replacing memory \sync with list of registers. See /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:121
+Warning: Replacing memory \tick_t with list of registers. See /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:88
+Warning: Replacing memory \cnt with list of registers. See /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:87
+Warning: Replacing memory \dty_s2 with list of registers. See /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:68
+Warning: Replacing memory \dty_s1 with list of registers. See /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:67
+Warning: Replacing memory \per_s2 with list of registers. See /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:66
+Warning: Replacing memory \per_s1 with list of registers. See /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:65
+Warning: Replacing memory \isr_id with list of registers. See /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:41
+Warning: Replacing memory \isr_en with list of registers. See /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:40
+Warning: Replacing memory \dty with list of registers. See /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:39
+Warning: Replacing memory \per with list of registers. See /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:38
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \timer
+
+2.2. Analyzing design hierarchy..
+Top module:  \timer
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:157$440 in module timer.
+Marked 1 switch rules as full_case in process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:157$440 in module timer.
+Removed 1 dead cases from process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:157$437 in module timer.
+Marked 1 switch rules as full_case in process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:157$437 in module timer.
+Removed 1 dead cases from process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:156$434 in module timer.
+Marked 1 switch rules as full_case in process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:156$434 in module timer.
+Removed 1 dead cases from process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Timer/Timer.v:155$431 in module timer.
+Marked 1 switch rules as full_case in proce

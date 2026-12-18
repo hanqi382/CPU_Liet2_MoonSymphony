@@ -1,0 +1,18 @@
+read_verilog -sv -formal -overwrite {workspace}/src/SYS_CLK.v
+read_verilog -sv -formal -overwrite {workspace}/src/PC.v
+read_verilog -sv -formal -overwrite {workspace}/src/CU.v
+read_verilog -sv -formal -overwrite {workspace}/src/gowin_dp/gowin_dp.v
+read_verilog -sv -formal -overwrite {workspace}/src/ALU.v
+read_verilog -sv -formal -overwrite {workspace}/src/RegFile.v
+read_verilog -sv -formal -overwrite {workspace}/src/COND.v
+read_verilog -sv -formal -overwrite {workspace}/src/RAM controller.v
+read_verilog -sv -formal -overwrite {workspace}/src/WR_BUS.v
+read_verilog -sv -formal -overwrite {workspace}/src/IO.v
+read_verilog -sv -formal -overwrite {workspace}/src/uart_y/uart_top.v
+read_verilog -sv -formal -overwrite {workspace}/src/uart_y/uart_tick.v
+read_verilog -sv -formal -overwrite {workspace}/src/uart_y/uart_rx.v
+read_verilog -sv -formal -overwrite {workspace}/src/uart_y/fifo.v
+read_verilog -sv -formal -overwrite {workspace}/src/uart_y/uart_tx.v
+read_verilog -sv -formal -overwrite {workspace}/src/CPU_Liet2_Top.v
+design -reset-vlog; proc;
+write_json {workspace}/netlist/CPU_Liet2_Top.json

@@ -1,0 +1,12 @@
+[package]
+name = "ccliet"
+version = "0.1.0"
+edition = "2021"
+description = "CPU_Liet2 C 编译器（Rust 前端 + customasm 后端）"
+
+[[bin]]
+name = "ccliet"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2

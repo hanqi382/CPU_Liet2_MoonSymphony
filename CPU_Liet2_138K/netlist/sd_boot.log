@@ -1,0 +1,80 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.60+51 (git sha1 64a933d77-dirty, clang++ 18.1.2-wasi-sdk -O3)
+
+-- Running command `read_verilog -sv -formal -overwrite "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/sd_boot.v"
+hierarchy -check -top sd_boot
+design -reset-vlog; proc; opt_clean;
+write_json "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/netlist/sd_boot.json"
+' --
+
+1. Executing Verilog-2005 frontend: /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/sd_boot.v
+Parsing formal SystemVerilog input from `/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/sd_boot.v' to AST representation.
+verilog frontend filename /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/sd_boot.v
+Generating RTLIL representation for module `\sd_boot'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \sd_boot
+
+2.2. Analyzing design hierarchy..
+Top module:  \sd_boot
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 5 switch rules as full_case in process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/sd_boot.v:27$1 in module sd_boot.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\sd_boot.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/sd_boot.v:27$1'.
+     1/11: $0\dpb_wr_en[0:0]
+     2/11: $0\sec_req[0:0]
+     3/11: $0\to_cnt[24:0]
+     4/11: $0\total_wr[9:0]
+     5/11: $0\word_idx[11:0]
+     6/11: $0\sec_idx[3:0]
+     7/11: $0\st[2:0]
+     8/11: $0\cpu_hold[0:0]
+     9/11: $0\dpb_wr_data[31:0]
+    10/11: $0\dpb_wr_addr[9:0]
+    11/11: $0\sec_lba[31:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\sd_boot.\sec_req' using process `\sd_boot.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/sd_boot.v:27$1'.
+  created $dff cell `$procdff$163' with positive edge clock.
+Creating register for signal `\sd_boot.\sec_lba' using process `\sd_boot.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/sd_boot.v:27$1'.
+  created $dff cell `$procdff$164' with positive edge clock.
+Creating register for signal `\sd_boot.\dpb_wr_en' using process `\sd_boot.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/sd_boot.v:27$1'.
+  created $dff cell `$procdff$165' with positive edge clock.
+Creating register for signal `\sd_boot.\dpb_wr_addr' using process `\sd_boot.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/sd_boot.v:27$1'.
+  created $dff cell `$procdff$166' with positive edge clock.
+Creating register for signal `\sd_boot.\dpb_wr_data' using process `\sd_boot.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/sd_boot.v:27$1'.
+  created $dff cell `$procdff$167' with positive edge clock.
+Creating register for signal `\sd_boot.\cpu_hold' using process `\sd_boot.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/sd_boot.v:27$1'.
+  created $dff cell `$procdff$168' with positive edge clock.
+Creating register for signal `\sd_boot.\st' using process `\sd_boot.$proc$/f/proj

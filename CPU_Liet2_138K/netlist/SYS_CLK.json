@@ -1,0 +1,167 @@
+{
+  "creator": "Yosys 0.60+51 (git sha1 64a933d77-dirty, clang++ 18.1.2-wasi-sdk -O3)",
+  "modules": {
+    "SYS_CLK": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/SYS_CLK.v:1.1-47.10"
+      },
+      "ports": {
+        "clk_in": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "clk_modk": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "High_CLK": {
+          "direction": "output",
+          "bits": [ 4 ]
+        },
+        "clk_out": {
+          "direction": "output",
+          "bits": [ 2 ]
+        },
+        "clk_fix": {
+          "direction": "output",
+          "bits": [ 2 ]
+        },
+        "clk_mode": {
+          "direction": "output",
+          "bits": [ 5, "0" ]
+        }
+      },
+      "cells": {
+        "$add$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/SYS_CLK.v:45$5": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/SYS_CLK.v:45.20-45.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5 ],
+            "B": [ "1", "0" ],
+            "Y": [ 6, 7 ]
+          }
+        },
+        "$procdff$10": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/SYS_CLK.v:44.5-46.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 3 ],
+            "D": [ 6 ],
+            "Q": [ 5 ]
+          }
+        }
+      },
+      "netnames": {
+        "$0\\clk_mod[0:0]": {
+          "hide_name": 1,
+          "bits": [ 6 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/SYS_CLK.v:44.5-46.8"
+          }
+        },
+        "$add$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/SYS_CLK.v:45$5_Y": {
+          "hide_name": 1,
+          "bits": [ 6, 7 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/SYS_CLK.v:45.20-45.34",
+            "unused_bits": "1 "
+          }
+        },
+        "High_CLK": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/SYS_CLK.v:4.12-4.20"
+          }
+        },
+        "clk_fix": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/SYS_CLK.v:6.12-6.19"
+          }
+        },
+        "clk_in": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/SYS_CLK.v:2.11-2.17"
+          }
+        },
+        "clk_mod": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "init": "0",
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/SYS_CLK.v:11.9-11.16"
+          }
+        },
+        "clk_mode": {
+          "hide_name": 0,
+          "bits": [ 5, "0" ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/SYS_CLK.v:7.18-7.26"
+          }
+        },
+        "clk_modk": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/SYS_CLK.v:3.11-3.19"
+          }
+        },
+        "clk_out": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/SYS_CLK.v:5.16-5.23"
+          }
+        },
+        "counter": {
+          "hide_name": 0,
+          "bits": [ 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/SYS_CLK.v:17.16-17.23",
+            "unused_bits": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22"
+          }
+        },
+        "divided_clk": {
+          "hide_name": 0,
+          "bits": [ 30 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/SYS_CLK.v:18.10-18.21",
+            "unused_bits": "0 "
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.60+51 (git sha1 64a933d77-dirty, clang++ 18.1.2-wasi-sdk -O3)
+
+-- Running command `read_verilog -sv -formal -overwrite "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/CU.v"
+read_verilog -sv -formal -overwrite "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ALU.v"
+read_verilog -sv -formal -overwrite "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/RegFile.v"
+read_verilog -sv -formal -overwrite "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/CPU_MODE.v"
+read_verilog -sv -formal -overwrite "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/COND.v"
+read_verilog -sv -formal -overwrite "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v"
+read_verilog -sv -formal -overwrite "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/RAM controller.v"
+read_verilog -sv -formal -overwrite "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/WR_BUS.v"
+read_verilog -sv -formal -overwrite "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v"
+read_verilog -sv -formal -overwrite "/f/project/FPGA/CPU_Liet2_138K/sim/cpu_sim_top.v"
+hierarchy -check -top cpu_sim_top
+design -reset-vlog; proc; opt_clean;
+write_json "/f/project/FPGA/CPU_Liet2_138K/netlist/cpu_sim_top.json"
+' --
+
+1. Executing Verilog-2005 frontend: /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/CU.v
+Parsing formal SystemVerilog input from `/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/CU.v' to AST representation.
+verilog frontend filename /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/CU.v
+Generating RTLIL representation for module `\CU'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ALU.v
+Parsing formal SystemVerilog input from `/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ALU.v' to AST representation.
+verilog frontend filename /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ALU.v
+Generating RTLIL representation for module `\CPU_ALU'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/RegFile.v
+Parsing formal SystemVerilog input from `/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/RegFile.v' to AST representation.
+verilog frontend filename /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/RegFile.v
+Generating RTLIL representation for module `\RegFiles'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/CPU_MODE.v
+Parsing formal SystemVerilog input from `/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/CPU_MODE.v' to AST representation.
+verilog frontend filename /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/CPU_MODE.v
+Generating RTLIL representation for module `\cpu_modereg'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/COND.v
+Parsing formal SystemVerilog input from `/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/COND.v' to AST representation.
+verilog frontend filename /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/COND.v
+Generating RTLIL representation for module `\cond'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v
+Parsing formal SystemVerilog input from `/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v' to AST representation.
+verilog frontend filename /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v
+Generating RTLIL representation for module `\Stack'.
+Warning: Replacing memory \Stackfile with list of registers. See /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:21
+Successfully finished Verilog frontend.
+

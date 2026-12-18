@@ -1,0 +1,26 @@
+-series GW5AST
+-device GW5AST-138
+-device_version B
+-package PBGA484A
+-part_number GW5AST-LV138PG484AC1/I0
+
+
+-mod_name Gowin_DPB
+-file_name gowin_dpb
+-path F:/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/gowin_dpb/
+-type RAM_DP
+-file_type vlg
+-bram_b true
+-dev_type GW5AST-138B
+-depth_0 1024
+-depth_1 1024
+-width_0 32
+-width_1 32
+-read_mode_0 bypass
+-read_mode_1 bypass
+-write_mode_0 normal
+-write_mode_1 normal
+-speed false
+-reset_mode sync
+-init_file F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\Project.mi
+-init_match port_A

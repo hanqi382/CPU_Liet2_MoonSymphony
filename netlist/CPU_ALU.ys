@@ -1,0 +1,4 @@
+read_verilog -sv -formal -overwrite "F:/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ALU.v"
+hierarchy -check -top CPU_ALU
+design -reset-vlog; proc; opt_clean;
+write_json "F:/project/FPGA/CPU_Liet2_138K/netlist/CPU_ALU.json"

@@ -1,0 +1,78 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.60+51 (git sha1 64a933d77-dirty, clang++ 18.1.2-wasi-sdk -O3)
+
+-- Running command `read_verilog -sv -formal -overwrite "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v"
+read_verilog -sv -formal -overwrite "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/RAM controller.v"
+hierarchy -check -top RAM_controller
+design -reset-vlog; proc; opt_clean;
+write_json "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/netlist/RAM_controller.json"
+' --
+
+1. Executing Verilog-2005 frontend: /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v
+Parsing formal SystemVerilog input from `/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v' to AST representation.
+verilog frontend filename /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v
+Generating RTLIL representation for module `\Stack'.
+Warning: Replacing memory \Stackfile with list of registers. See /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:21
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/RAM controller.v
+Parsing formal SystemVerilog input from `/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/RAM controller.v' to AST representation.
+verilog frontend filename /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/RAM controller.v
+Generating RTLIL representation for module `\RAM_controller'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \RAM_controller
+Used module:     \Stack
+
+3.2. Analyzing design hierarchy..
+Top module:  \RAM_controller
+Used module:     \Stack
+Removed 0 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/RAM$20controller.v:45$44 in module RAM_controller.
+Marked 1 switch rules as full_case in process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/RAM$20controller.v:25$36 in module RAM_controller.
+Removed 1 dead cases from process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:27$24 in module Stack.
+Marked 1 switch rules as full_case in process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:27$24 in module Stack.
+Marked 5 switch rules as full_case in process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:13$3 in module Stack.
+Removed a total of 1 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 8 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst in `\RAM_controller.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/RAM$20controller.v:25$36'.
+Found async reset \rst in `\Stack.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v:13$3'.
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~10 debug messages>
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\RAM_controller.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/RAM$20controller.v:45$44'.
+     1/9: $1\addr[31:0]
+     2/9: $2\RAM_WE[0:0]
+     3/9: $2\RAM_RE[0:0]
+     4/9: $2\data_out[31:0]
+     5/9: $2\RAM_in[31:0]
+     6/9: $1\RAM_WE[0:0]
+     7/9: $1\RAM_RE[0:0]
+     8/9: $1\RAM_in[31:0]
+     9/9: $1\data_out[31:0]
+Creating

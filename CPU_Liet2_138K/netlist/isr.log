@@ -1,0 +1,71 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.60+51 (git sha1 64a933d77-dirty, clang++ 18.1.2-wasi-sdk -O3)
+
+-- Running command `read_verilog -sv -formal -overwrite "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v"
+hierarchy -check -top isr
+design -reset-vlog; proc; opt_clean;
+write_json "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/netlist/isr.json"
+' --
+
+1. Executing Verilog-2005 frontend: /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v
+Parsing formal SystemVerilog input from `/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v' to AST representation.
+verilog frontend filename /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v
+Generating RTLIL representation for module `\isr'.
+Warning: Replacing memory \isr_vec with list of registers. See /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v:41
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \isr
+
+2.2. Analyzing design hierarchy..
+Top module:  \isr
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v:22$3 in module isr.
+Marked 6 switch rules as full_case in process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v:22$3 in module isr.
+Removed a total of 1 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 5 redundant assignments.
+Promoted 4 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst in `\isr.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v:22$3'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~5 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\isr.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v:22$3'.
+     1/51: $4$mem2reg_rd$\isr_vec$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v:48$2_DATA[31:0]$25
+     2/51: $3$mem2reg_rd$\isr_vec$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v:48$2_DATA[31:0]$23
+     3/51: $3$mem2reg_rd$\isr_vec$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v:48$2_ADDR[4:0]$22
+     4/51: $3$mem2reg_wr$\isr_vec$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v:41$1_ADDR[4:0]$17
+     5/51: $3$mem2reg_wr$\isr_vec$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v:41$1_DATA[31:0]$18
+     6/51: $2$mem2reg_wr$\isr_vec$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v:41$1_DATA[31:0]$14
+     7/51: $2$mem2reg_wr$\isr_vec$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v:41$1_ADDR[4:0]$13
+     8/51: $2$mem2reg_rd$\isr_vec$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v:48$2_DATA[31:0]$16
+     9/51: $2$mem2reg_rd$\isr_vec$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v:48$2_ADDR[4:0]$15
+    10/51: $1$mem2reg_rd$\isr_vec$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v:48$2_DATA[31:0]$11
+    11/51: $1$mem2reg_rd$\isr_vec$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v:48$2_ADDR[4:0]$10
+    12/51: $1$mem2reg_wr$\isr_vec$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v:41$1_DATA[31:0]$9
+    13/51: $1$mem2reg_wr$\isr_vec$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ISR.v:41$1_ADDR[4:0]$8
+    14/51: $0\isr_j_d[0:0]
+    15/51: $0\push_data[31:0]
+    16/51: $0\PUSH[0

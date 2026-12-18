@@ -1,0 +1,86 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.60+51 (git sha1 64a933d77-dirty, clang++ 18.1.2-wasi-sdk -O3)
+
+-- Running command `read_verilog -sv -formal -overwrite "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ALU.v"
+hierarchy -check -top CPU_ALU
+design -reset-vlog; proc; opt_clean;
+write_json "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/netlist/CPU_ALU.json"
+' --
+
+1. Executing Verilog-2005 frontend: /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ALU.v
+Parsing formal SystemVerilog input from `/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ALU.v' to AST representation.
+verilog frontend filename /f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ALU.v
+Generating RTLIL representation for module `\CPU_ALU'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \CPU_ALU
+
+2.2. Analyzing design hierarchy..
+Top module:  \CPU_ALU
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ALU.v:12$1 in module CPU_ALU.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 2 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~3 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\CPU_ALU.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ALU.v:12$1'.
+     1/6: $2\Result[31:0] [31:3]
+     2/6: $2\Result[31:0] [0]
+     3/6: $2\Result[31:0] [1]
+     4/6: $2\Result[31:0] [2]
+     5/6: $1\Result[31:0]
+     6/6: $1\BD[31:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\CPU_ALU.\Result' from process `\CPU_ALU.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ALU.v:12$1'.
+No latch inferred for signal `\CPU_ALU.\BD' from process `\CPU_ALU.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ALU.v:12$1'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\CPU_ALU.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ALU.v:12$1'.
+Removing empty process `CPU_ALU.$proc$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ALU.v:12$1'.
+Cleaned up 3 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module CPU_ALU.
+<suppressed ~4 debug messages>
+
+4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \CPU_ALU..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+5. Executing JSON backend.
+
+End of script. Logfile hash: f753765bf8, CPU: user 0.03s system 0.00s
+Yosys 0.60+51 (git sha1 64a933d77-dirty, clang++ 18.1.2-wasi-sdk -O3)
+Time spent: 54% 2x write_json (0 sec), 20% 2x read_verilog (0 sec), ...

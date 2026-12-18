@@ -1,0 +1,13 @@
+read_verilog -sv -formal -overwrite "F:/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/CU.v"
+read_verilog -sv -formal -overwrite "F:/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/ALU.v"
+read_verilog -sv -formal -overwrite "F:/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/RegFile.v"
+read_verilog -sv -formal -overwrite "F:/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/CPU_MODE.v"
+read_verilog -sv -formal -overwrite "F:/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/COND.v"
+read_verilog -sv -formal -overwrite "F:/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/Stack.v"
+read_verilog -sv -formal -overwrite "F:/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/RAM controller.v"
+read_verilog -sv -formal -overwrite "F:/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/WR_BUS.v"
+read_verilog -sv -formal -overwrite "F:/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v"
+read_verilog -sv -formal -overwrite "F:/project/FPGA/CPU_Liet2_138K/sim/cpu_sim_top.v"
+hierarchy -check -top cpu_sim_top
+design -reset-vlog; proc; opt_clean;
+write_json "F:/project/FPGA/CPU_Liet2_138K/netlist/cpu_sim_top.json"

@@ -1,0 +1,335 @@
+; sd_ddr_probe_cond.bin  反汇编清单
+; 共 305 words (1220 字节)
+
+       0: 0x34200064    mov  r2, 0x0064
+       1: 0x3430000a    mov  r3, 0x000a
+       2: 0x34400100    mov  r4, 0x0100
+       3: 0x34500002    mov  r5, 0x0002
+       4: 0x34d003e8    mov  r13, 0x03e8
+       5: 0x90000002    cpumode Q0, 0x0002
+       6: 0x34e00000    mov  r14, 0x0000
+       7: 0x34600020    mov  r6, 0x0020
+L_8:
+       8: 0x0b0e0600    hdmi_str r14, r6
+       9: 0x34ee0001    addi r14, r14, 0x0001
+      10: 0x524e0008    jb r14, r4, L_8
+      11: 0x34e00000    mov  r14, 0x0000
+      12: 0x34600053    mov  r6, 0x0053
+      13: 0x0b0e0600    hdmi_str r14, r6
+      14: 0x34ee0001    addi r14, r14, 0x0001
+      15: 0x34600044    mov  r6, 0x0044
+      16: 0x0b0e0600    hdmi_str r14, r6
+      17: 0x34ee0001    addi r14, r14, 0x0001
+      18: 0x3460002b    mov  r6, 0x002b
+      19: 0x0b0e0600    hdmi_str r14, r6
+      20: 0x34ee0001    addi r14, r14, 0x0001
+      21: 0x34600044    mov  r6, 0x0044
+      22: 0x0b0e0600    hdmi_str r14, r6
+      23: 0x34ee0001    addi r14, r14, 0x0001
+      24: 0x34600044    mov  r6, 0x0044
+      25: 0x0b0e0600    hdmi_str r14, r6
+      26: 0x34ee0001    addi r14, r14, 0x0001
+      27: 0x34600052    mov  r6, 0x0052
+      28: 0x0b0e0600    hdmi_str r14, r6
+      29: 0x34ee0001    addi r14, r14, 0x0001
+      30: 0x34600020    mov  r6, 0x0020
+      31: 0x0b0e0600    hdmi_str r14, r6
+      32: 0x34ee0001    addi r14, r14, 0x0001
+      33: 0x34600050    mov  r6, 0x0050
+      34: 0x0b0e0600    hdmi_str r14, r6
+      35: 0x34ee0001    addi r14, r14, 0x0001
+      36: 0x34600052    mov  r6, 0x0052
+      37: 0x0b0e0600    hdmi_str r14, r6
+      38: 0x34ee0001    addi r14, r14, 0x0001
+      39: 0x3460004f    mov  r6, 0x004f
+      40: 0x0b0e0600    hdmi_str r14, r6
+      41: 0x34ee0001    addi r14, r14, 0x0001
+      42: 0x34600042    mov  r6, 0x0042
+      43: 0x0b0e0600    hdmi_str r14, r6
+      44: 0x34ee0001    addi r14, r14, 0x0001
+      45: 0x34600045    mov  r6, 0x0045
+      46: 0x0b0e0600    hdmi_str r14, r6
+      47: 0x34ee0001    addi r14, r14, 0x0001
+      48: 0x34600020    mov  r6, 0x0020
+      49: 0x0b0e0600    hdmi_str r14, r6
+      50: 0x34ee0001    addi r14, r14, 0x0001
+      51: 0x34600056    mov  r6, 0x0056
+      52: 0x0b0e0600    hdmi_str r14, r6
+      53: 0x34ee0001    addi r14, r14, 0x0001
+      54: 0x34600033    mov  r6, 0x0033
+      55: 0x0b0e0600    hdmi_str r14, r6
+      56: 0x34ee0001    addi r14, r14, 0x0001
+      57: 0x3460000a    mov  r6, 0x000a
+      58: 0x0b0e0600    hdmi_str r14, r6
+      59: 0x34ee0001    addi r14, r14, 0x0001
+      60: 0x34600053    mov  r6, 0x0053
+      61: 0x0b0e0600    hdmi_str r14, r6
+      62: 0x34ee0001    addi r14, r14, 0x0001
+      63: 0x34600054    mov  r6, 0x0054
+      64: 0x0b0e0600    hdmi_str r14, r6
+      65: 0x34ee0001    addi r14, r14, 0x0001
+      66: 0x3460003a    mov  r6, 0x003a
+      67: 0x0b0e0600    hdmi_str r14, r6
+      68: 0x34ee0001    addi r14, r14, 0x0001
+      69: 0x3460002d    mov  r6, 0x002d
+      70: 0x0b0e0600    hdmi_str r14, r6
+      71: 0x34ee0001    addi r14, r14, 0x0001
+      72: 0x3460000a    mov  r6, 0x000a
+      73: 0x0b0e0600    hdmi_str r14, r6
+      74: 0x34ee0001    addi r14, r14, 0x0001
+      75: 0x34600044    mov  r6, 0x0044
+      76: 0x0b0e0600    hdmi_str r14, r6
+      77: 0x34ee0001    addi r14, r14, 0x0001
+      78: 0x34600044    mov  r6, 0x0044
+      79: 0x0b0e0600    hdmi_str r14, r6
+      80: 0x34ee0001    addi r14, r14, 0x0001
+      81: 0x34600052    mov  r6, 0x0052
+      82: 0x0b0e0600    hdmi_str r14, r6
+      83: 0x34ee0001    addi r14, r14, 0x0001
+      84: 0x3460003a    mov  r6, 0x003a
+      85: 0x0b0e0600    hdmi_str r14, r6
+      86: 0x34ee0001    addi r14, r14, 0x0001
+      87: 0x34600030    mov  r6, 0x0030
+      88: 0x0b0e0600    hdmi_str r14, r6
+      89: 0x34ee0001    addi r14, r14, 0x0001
+      90: 0x34600030    mov  r6, 0x0030
+      91: 0x0b0e0600    hdmi_str r14, r6
+      92: 0x34ee0001    addi r14, r14, 0x0001
+      93: 0x34600030    mov  r6, 0x0030
+      94: 0x0b0e0600    hdmi_str r14, r6
+      95: 0x34ee0001    addi r14, r14, 0x0001
+      96: 0x3460000a    mov  r6, 0x000a
+      97: 0x0b0e0600    hdmi_str r14, r6
+      98: 0x34ee0001    addi r14, r14, 0x0001
+      99: 0x34600043    mov  r6, 0x0043
+     100: 0x0b0e0600    hdmi_str r14, r6
+     101: 0x34ee0001    addi r14, r14, 0x0001
+     102: 0x3460004e    mov  r6, 0x004e
+     103: 0x0b0e0600    hdmi_str r14, r6
+     104: 0x34ee0001    addi r14, r14, 0x0001
+     105: 0x34600054    mov  r6, 0x0054
+     106: 0x0b0e0600    hdmi_str r14, r6
+     107: 0x34ee0001    addi r14, r14, 0x0001
+     108: 0x3460003a    mov  r6, 0x003a
+     109: 0x0b0e0600    hdmi_str r14, r6
+     110: 0x34ee0001    addi r14, r14, 0x0001
+     111: 0x34600030    mov  r6, 0x0030
+     112: 0x0b0e0600    hdmi_str r14, r6
+     113: 0x34ee0001    addi r14, r14, 0x0001
+     114: 0x34600030    mov  r6, 0x0030
+     115: 0x0b0e0600    hdmi_str r14, r6
+     116: 0x34ee0001    addi r14, r14, 0x0001
+     117: 0x34600030    mov  r6, 0x0030
+     118: 0x0b0e0600    hdmi_str r14, r6
+     119: 0x34ee0001    addi r14, r14, 0x0001
+     120: 0x3460000a    mov  r6, 0x000a
+     121: 0x0b0e0600    hdmi_str r14, r6
+     122: 0x34ee0001    addi r14, r14, 0x0001
+     123: 0x34600053    mov  r6, 0x0053
+     124: 0x0b0e0600    hdmi_str r14, r6
+     125: 0x34ee0001    addi r14, r14, 0x0001
+     126: 0x34600044    mov  r6, 0x0044
+     127: 0x0b0e0600    hdmi_str r14, r6
+     128: 0x34ee0001    addi r14, r14, 0x0001
+     129: 0x34600020    mov  r6, 0x0020
+     130: 0x0b0e0600    hdmi_str r14, r6
+     131: 0x34ee0001    addi r14, r14, 0x0001
+     132: 0x3460003a    mov  r6, 0x003a
+     133: 0x0b0e0600    hdmi_str r14, r6
+     134: 0x34ee0001    addi r14, r14, 0x0001
+     135: 0x34600030    mov  r6, 0x0030
+     136: 0x0b0e0600    hdmi_str r14, r6
+     137: 0x34ee0001    addi r14, r14, 0x0001
+     138: 0x34600030    mov  r6, 0x0030
+     139: 0x0b0e0600    hdmi_str r14, r6
+     140: 0x34ee0001    addi r14, r14, 0x0001
+     141: 0x34600030    mov  r6, 0x0030
+     142: 0x0b0e0600    hdmi_str r14, r6
+     143: 0x34ee0001    addi r14, r14, 0x0001
+     144: 0x3460000a    mov  r6, 0x000a
+     145: 0x0b0e0600    hdmi_str r14, r6
+     146: 0x34ee0001    addi r14, r14, 0x0001
+     147: 0x34100000    mov  r1, 0x0000
+L_148:
+     148: 0x34710000    addi r7, r1, 0x0000
+     149: 0x34800030    mov  r8, 0x0030
+L_150:
+     150: 0x5227009a    jb r7, r2, L_154
+     151: 0x35770064    subi r7, r7, 0x0064
+     152: 0x34880001    addi r8, r8, 0x0001
+     153: 0x58000096    jmp r0, r0, L_150
+L_154:
+     154: 0x34900030    mov  r9, 0x0030
+L_155:
+     155: 0x5237009f    jb r7, r3, L_159
+     156: 0x3577000a    subi r7, r7, 0x000a
+     157: 0x34990001    addi r9, r9, 0x0001
+     158: 0x5800009b    jmp r0, r0, L_155
+L_159:
+     159: 0x34a70030    addi r10, r7, 0x0030
+     160: 0x34e00021    mov  r14, 0x0021
+     161: 0x0b0e0800    hdmi_str r14, r8
+     162: 0x34ee0001    addi r14, r14, 0x0001
+     163: 0x0b0e0900    hdmi_str r14, r9
+     164: 0x34ee0001    addi r14, r14, 0x0001
+     165: 0x0b0e0a00    hdmi_str r14, r10
+     166: 0x3460002d    mov  r6, 0x002d
+     167: 0x34e00013    mov  r14, 0x0013
+     168: 0x0b0e0600    hdmi_str r14, r6
+     169: 0x3460000a    mov  r6, 0x000a
+     170: 0x7606f004    store_32 [0xf004], r6
+     171: 0x34600001    mov  r6, 0x0001
+     172: 0x7406f000    store_8 [0xf000], r6
+     173: 0x34600052    mov  r6, 0x0052
+     174: 0x34e00013    mov  r14, 0x0013
+     175: 0x0b0e0600    hdmi_str r14, r6
+     176: 0x76014000    store_32 [0x4000], r1
+     177: 0x34600053    mov  r6, 0x0053
+     178: 0x34e00013    mov  r14, 0x0013
+     179: 0x0b0e0600    hdmi_str r14, r6
+     180: 0x72704000    load_32 r7, [0x4000]
+     181: 0x3460004c    mov  r6, 0x004c
+     182: 0x34e00013    mov  r14, 0x0013
+     183: 0x0b0e0600    hdmi_str r14, r6
+     184: 0x34770000    addi r7, r7, 0x0000
+     185: 0x34800030    mov  r8, 0x0030
+L_186:
+     186: 0x522700be    jb r7, r2, L_190
+     187: 0x35770064    subi r7, r7, 0x0064
+     188: 0x34880001    addi r8, r8, 0x0001
+     189: 0x580000ba    jmp r0, r0, L_186
+L_190:
+     190: 0x34900030    mov  r9, 0x0030
+L_191:
+     191: 0x523700c3    jb r7, r3, L_195
+     192: 0x3577000a    subi r7, r7, 0x000a
+     193: 0x34990001    addi r9, r9, 0x0001
+     194: 0x580000bf    jmp r0, r0, L_191
+L_195:
+     195: 0x34a70030    addi r10, r7, 0x0030
+     196: 0x34e00019    mov  r14, 0x0019
+     197: 0x0b0e0800    hdmi_str r14, r8
+     198: 0x34ee0001    addi r14, r14, 0x0001
+     199: 0x0b0e0900    hdmi_str r14, r9
+     200: 0x34ee0001    addi r14, r14, 0x0001
+     201: 0x0b0e0a00    hdmi_str r14, r10
+     202: 0x34f0ea60    mov  r15, 0xea60
+     203: 0x34a000c8    mov  r10, 0x00c8
+     204: 0x34c00000    mov  r12, 0x0000
+L_205:
+     205: 0x34b00000    mov  r11, 0x0000
+L_206:
+     206: 0x7060f000    load_8 r6, [0xf000]
+     207: 0x32660002    andi r6, r6, 0x0002
+     208: 0x515600d6    je r6, r5, L_214
+     209: 0x34bb0001    addi r11, r11, 0x0001
+     210: 0x52fb00ce    jb r11, r15, L_206
+     211: 0x34cc0001    addi r12, r12, 0x0001
+     212: 0x52ac00cd    jb r12, r10, L_205
+     213: 0x580000e5    jmp r0, r0, L_229
+L_214:
+     214: 0x34600072    mov  r6, 0x0072
+     215: 0x34e00013    mov  r14, 0x0013
+     216: 0x0b0e0600    hdmi_str r14, r6
+     217: 0x34600000    mov  r6, 0x0000
+     218: 0x7406f008    store_8 [0xf008], r6
+     219: 0x7080f00c    load_8 r8, [0xf00c]
+     220: 0x7090f00c    load_8 r9, [0xf00c]
+     221: 0x70a0f00c    load_8 r10, [0xf00c]
+     222: 0x34e00029    mov  r14, 0x0029
+     223: 0x0b0e0800    hdmi_str r14, r8
+     224: 0x34ee0001    addi r14, r14, 0x0001
+     225: 0x0b0e0900    hdmi_str r14, r9
+     226: 0x34ee0001    addi r14, r14, 0x0001
+     227: 0x0b0e0a00    hdmi_str r14, r10
+     228: 0x580000f1    jmp r0, r0, L_241
+L_229:
+     229: 0x34600054    mov  r6, 0x0054
+     230: 0x34e00013    mov  r14, 0x0013
+     231: 0x0b0e0600    hdmi_str r14, r6
+     232: 0x34800054    mov  r8, 0x0054
+     233: 0x3490004d    mov  r9, 0x004d
+     234: 0x34a0004f    mov  r10, 0x004f
+     235: 0x34e00029    mov  r14, 0x0029
+     236: 0x0b0e0800    hdmi_str r14, r8
+     237: 0x34ee0001    addi r14, r14, 0x0001
+     238: 0x0b0e0900    hdmi_str r14, r9
+     239: 0x34ee0001    addi r14, r14, 0x0001
+     240: 0x0b0e0a00    hdmi_str r14, r10
+L_241:
+     241: 0x3460000a    mov  r6, 0x000a
+     242: 0x7606f004    store_32 [0xf004], r6
+     243: 0x34600000    mov  r6, 0x0000
+     244: 0x7406f008    store_8 [0xf008], r6
+     245: 0x34710000    addi r7, r1, 0x0000
+     246: 0x34800030    mov  r8, 0x0030
+L_247:
+     247: 0x522700fb    jb r7, r2, L_251
+     248: 0x35770064    subi r7, r7, 0x0064
+     249: 0x34880001    addi r8, r8, 0x0001
+     250: 0x580000f7    jmp r0, r0, L_247
+L_251:
+     251: 0x34900030    mov  r9, 0x0030
+L_252:
+     252: 0x52370100    jb r7, r3, L_256
+     253: 0x3577000a    subi r7, r7, 0x000a
+     254: 0x34990001    addi r9, r9, 0x0001
+     255: 0x580000fc    jmp r0, r0, L_252
+L_256:
+     256: 0x34a70030    addi r10, r7, 0x0030
+     257: 0x7408f00c    store_8 [0xf00c], r8
+     258: 0x7409f00c    store_8 [0xf00c], r9
+     259: 0x740af00c    store_8 [0xf00c], r10
+     260: 0x34600002    mov  r6, 0x0002
+     261: 0x7406f000    store_8 [0xf000], r6
+     262: 0x34600057    mov  r6, 0x0057
+     263: 0x34e00013    mov  r14, 0x0013
+     264: 0x0b0e0600    hdmi_str r14, r6
+     265: 0x34f0ea60    mov  r15, 0xea60
+     266: 0x34a000c8    mov  r10, 0x00c8
+     267: 0x34c00000    mov  r12, 0x0000
+L_268:
+     268: 0x34b00000    mov  r11, 0x0000
+L_269:
+     269: 0x7060f000    load_8 r6, [0xf000]
+     270: 0x32660002    andi r6, r6, 0x0002
+     271: 0x51560115    je r6, r5, L_277
+     272: 0x34bb0001    addi r11, r11, 0x0001
+     273: 0x52fb010d    jb r11, r15, L_269
+     274: 0x34cc0001    addi r12, r12, 0x0001
+     275: 0x52ac010c    jb r12, r10, L_268
+     276: 0x58000119    jmp r0, r0, L_281
+L_277:
+     277: 0x34600077    mov  r6, 0x0077
+     278: 0x34e00013    mov  r14, 0x0013
+     279: 0x0b0e0600    hdmi_str r14, r6
+     280: 0x58000125    jmp r0, r0, L_293
+L_281:
+     281: 0x34600054    mov  r6, 0x0054
+     282: 0x34e00013    mov  r14, 0x0013
+     283: 0x0b0e0600    hdmi_str r14, r6
+     284: 0x34800057    mov  r8, 0x0057
+     285: 0x34900045    mov  r9, 0x0045
+     286: 0x34a00021    mov  r10, 0x0021
+     287: 0x34e00029    mov  r14, 0x0029
+     288: 0x0b0e0800    hdmi_str r14, r8
+     289: 0x34ee0001    addi r14, r14, 0x0001
+     290: 0x0b0e0900    hdmi_str r14, r9
+     291: 0x34ee0001    addi r14, r14, 0x0001
+     292: 0x0b0e0a00    hdmi_str r14, r10
+L_293:
+     293: 0x34110001    addi r1, r1, 0x0001
+     294: 0x52d10128    jb r1, r13, L_296
+     295: 0x34100000    mov  r1, 0x0000
+L_296:
+     296: 0x34c00000    mov  r12, 0x0000
+     297: 0x34f0ea60    mov  r15, 0xea60
+     298: 0x34a000c8    mov  r10, 0x00c8
+L_299:
+     299: 0x34b00000    mov  r11, 0x0000
+L_300:
+     300: 0x34bb0001    addi r11, r11, 0x0001
+     301: 0x52fb012c    jb r11, r15, L_300
+     302: 0x34cc0001    addi r12, r12, 0x0001
+     303: 0x52ac012b    jb r12, r10, L_299
+     304: 0x58000094    jmp r0, r0, L_148

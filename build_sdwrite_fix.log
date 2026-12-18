@@ -1,0 +1,590 @@
+﻿*** GOWIN Tcl Command Line Console  *** 
+Open project F:/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/CPU_Liet2.gprj finished
+GowinSynthesis start
+Running parser ...
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\ALU.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\Assembly line level 5.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\COND.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_MODE.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CU.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\IO.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\RAM controller.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\RegFile.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\SYS_CLK.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\WR_BUS.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\ddr3\cpu_ddr_ctrl.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\ddr3\ddr3_memory_interface\ddr3_memory_interface.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\ddr3\ddr3_subsys.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\ddr3\gowin_pll\gowin_pll.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\gowin_dpb\gowin_dpb.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\gowin_prom\gowin_prom.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\ROM.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\dvi-tx\dvi_tx_clk_drv.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\dvi-tx\dvi_tx_tmds_enc.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\dvi-tx\dvi_tx_tmds_phy.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\dvi-tx\dvi_tx_top.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\gowin_dpb\assicram.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\gowin_pll\gowin_pll.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\top.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\video-misc\char_display.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\video-misc\test_pattern_gen.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\video-misc\video_timing_ctrl.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\sd_boot_sdio.v'
+WARN  (EX3792) : Literal value 'd64 truncated to fit in 6 bits("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\sd_boot_sdio.v":45)
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\sd_mmio.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\sd_sdio\sd_reader.sv'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\sd_sdio\sdcmd_ctrl.sv'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\spi_master\spi_master.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\uart_y\fifo.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\uart_y\uart_rx.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\uart_y\uart_tick.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\uart_y\uart_top.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\uart_y\uart_tx.v'
+Analyzing Verilog file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_crc32.v'
+Analyzing Verilog file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v'
+Analyzing included file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_define.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v":374)
+Back to file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v":374)
+Analyzing included file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\gwsynthesis\RTL_GAO\ao_0\gw_ao_top_define.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v":374)
+Back to file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v":374)
+Analyzing included file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\gwsynthesis\RTL_GAO\ao_0\gw_ao_init.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v":374)
+Back to file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v":374)
+Analyzing Verilog file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_mem_ctrl.v'
+Analyzing included file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\gwsynthesis\RTL_GAO\ao_0\gw_ao_top_define.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_mem_ctrl.v":1256)
+Back to file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_mem_ctrl.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_mem_ctrl.v":1256)
+Analyzing Verilog file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v'
+Analyzing included file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_define.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Back to file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Analyzing included file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\gwsynthesis\RTL_GAO\ao_0\gw_ao_top_define.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Back to file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Analyzing included file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\gwsynthesis\RTL_GAO\ao_0\gw_ao_expression.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Back to file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Analyzing included file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\gwsynthesis\RTL_GAO\ao_0\gw_ao_parameter.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Back to file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Analyzing included file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\gwsynthesis\RTL_GAO\ao_0\gw_ao_init.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Back to file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Analyzing Verilog file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_CON\gw_con_top_138.v'
+Analyzing included file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\gwsynthesis\RTL_GAO\ao_control\gw_con_top_define.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_CON\gw_con_top_138.v":396)
+Back to file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_CON\gw_con_top_138.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_CON\gw_con_top_138.v":396)
+Analyzing included file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\gwsynthesis\RTL_GAO\ao_control\gw_con_parameter.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_CON\gw_con_top_138.v":396)
+Back to file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_CON\gw_con_top_138.v'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_CON\gw_con_top_138.v":396)
+Analyzing Verilog file 'E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\gw_jtag.v'
+Analyzing Verilog file 'F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\gwsynthesis\RTL_GAO\gw_gao_top.v'
+WARN  (EX3073) : Port 'OUT_IO' remains unconnected for this instance("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+Compiling module 'CPU_Liet2_Top'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":1)
+Compiling module 'SYS_CLK'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\SYS_CLK.v":1)
+WARN  (EX3791) : Expression size 24 truncated to fit in target size 23("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\SYS_CLK.v":22)
+Compiling module 'PC'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":1)
+WARN  (EX2213) : Found if-condition inside asynchronous set or reset block, synthesis - simulation differences may occur("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":14)
+Compiling module 'CU'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CU.v":1)
+Compiling module 'Gowin_DPB'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\gowin_dpb\gowin_dpb.v":10)
+Compiling module 'CPU_ALU'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\ALU.v":1)
+WARN  (EX3670) : Actual bit length 16 differs from formal bit length 32 for port 'Immediate'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":303)
+Compiling module 'RegFiles'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\RegFile.v":1)
+WARN  (EX3670) : Actual bit length 4 differs from formal bit length 5 for port 'Write_Address'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":312)
+WARN  (EX3670) : Actual bit length 4 differs from formal bit length 5 for port 'Address_A'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":315)
+WARN  (EX3670) : Actual bit length 4 differs from formal bit length 5 for port 'Address_B'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":318)
+Compiling module 'cond'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\COND.v":1)
+WARN  (EX3670) : Actual bit length 3 differs from formal bit length 1 for port 'Mode'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":336)
+WARN  (EX3670) : Actual bit length 16 differs from formal bit length 32 for port 'Immediate'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":346)
+Compiling module 'RAM_controller'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\RAM controller.v":1)
+WARN  (EX3670) : Actual bit length 16 differs from formal bit length 32 for port 'Immediate'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":358)
+Compiling module 'WR_BUS'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\WR_BUS.v":1)
+Compiling module 'IO'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\IO.v":2)
+Compiling module 'SPI_MASTER_Top'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\spi_master\spi_master.v":945)
+Compiling module '**'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\spi_master\spi_master.v":944)
+Compiling module 'uart_top'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\uart_y\uart_top.v":1)
+Compiling module 'baud_gen(BAUD_RATE=1843200)'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\uart_y\uart_tick.v":1)
+Compiling module 'uart_rx'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\uart_y\uart_rx.v":2)
+Compiling module 'fifo'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\uart_y\fifo.v":1)
+Extracting RAM for identifier 'mem'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\uart_y\fifo.v":16)
+Compiling module 'uart_tx'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\uart_y\uart_tx.v":2)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 8("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\IO.v":195)
+WARN  (EX1998) : Net 'spi_raddr[2]' does not have a driver("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\IO.v":76)
+WARN  (EX3670) : Actual bit length 16 differs from formal bit length 32 for port 'immediate'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":388)
+Compiling module 'sd_reader'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\sd_sdio\sd_reader.sv":15)
+Compiling module 'sdcmd_ctrl'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\sd_sdio\sdcmd_ctrl.sv":10)
+Compiling module 'sd_boot_sdio'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\sd_boot_sdio.v":10)
+Extracting RAM for identifier 'sec_buf'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\sd_boot_sdio.v":55)
+WARN  (EX3791) : Expression size 29 truncated to fit in target size 28("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\sd_boot_sdio.v":92)
+WARN  (EX3791) : Expression size 5 truncated to fit in target size 4("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\sd_boot_sdio.v":106)
+WARN  (EX3791) : Expression size 5 truncated to fit in target size 4("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\sd_boot_sdio.v":109)
+Compiling module 'sd_mmio'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\sd_mmio.v":9)
+Extracting RAM for identifier 'sector_buf'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\sd_mmio.v":41)
+Compiling module 'hdmi_top'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\top.v":1)
+Extracting RAM for identifier 'msg_rom'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\top.v":65)
+Compiling module 'Gowin_PLL'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\gowin_pll\gowin_pll.v":10)
+Compiling module 'Reset_Sync'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\top.v":199)
+Compiling module 'dvi_tx_top'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\dvi-tx\dvi_tx_top.v":1)
+Compiling module 'dvi_tx_tmds_enc'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\dvi-tx\dvi_tx_tmds_enc.v":1)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 9("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\dvi-tx\dvi_tx_tmds_enc.v":139)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 9("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\dvi-tx\dvi_tx_tmds_enc.v":141)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 9("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\dvi-tx\dvi_tx_tmds_enc.v":150)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 9("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\dvi-tx\dvi_tx_tmds_enc.v":152)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 9("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\dvi-tx\dvi_tx_tmds_enc.v":158)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 9("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\dvi-tx\dvi_tx_tmds_enc.v":160)
+Compiling module 'dvi_tx_tmds_phy'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\dvi-tx\dvi_tx_tmds_phy.v":1)
+Compiling module 'dvi_tx_clk_drv'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\dvi-tx\dvi_tx_clk_drv.v":1)
+Compiling module 'Gowin_DPBHDMI'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\gowin_dpb\assicram.v":10)
+Compiling module 'char_display'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\video-misc\char_display.v":5)
+Extracting RAM for identifier 'row_ln'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\video-misc\char_display.v":65)
+WARN  (EX3791) : Expression size 11 truncated to fit in target size 10("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\video-misc\char_display.v":52)
+Compiling module 'font_rom'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\ROM.v":6)
+Extracting RAM for identifier 'rom'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\ROM.v":12)
+Compiling module 'video_timing_ctrl(video_hlength=1344,video_vlength=635,video_hsync_len=136,video_hbp_len=160,video_h_visible=1024,video_vsync_len=6,video_vbp_len=26,video_v_visible=600)'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\video-misc\video_timing_ctrl.v":3)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 14("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\video-misc\video_timing_ctrl.v":98)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 14("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\hdmi\src\video-misc\video_timing_ctrl.v":99)
+Compiling module 'cpu_ddr_ctrl'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\ddr3\cpu_ddr_ctrl.v":43)
+WARN  (EX3791) : Expression size 256 truncated to fit in target size 32("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\ddr3\cpu_ddr_ctrl.v":236)
+Compiling module 'ddr3_subsys'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\ddr3\ddr3_subsys.v":19)
+Compiling module 'Gowin_PLL_DDR'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\ddr3\gowin_pll\gowin_pll.v":10)
+Compiling module 'DDR3_Memory_Interface_Top'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\ddr3\ddr3_memory_interface\ddr3_memory_interface.v":31236)
+Compiling module '**'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\ddr3\ddr3_memory_interface\ddr3_memory_interface.v":31235)
+WARN  (EX3670) : Actual bit length 14 differs from formal bit length 15 for port 'O_ddr_addr'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\ddr3\ddr3_subsys.v":295)
+WARN  (EX2565) : Input 'IN[31]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[30]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[29]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[28]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[27]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[26]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[25]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[24]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[23]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[22]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[21]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[20]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[19]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[18]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[17]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[16]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[15]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[14]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[13]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[12]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[11]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[10]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[9]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[8]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[7]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[6]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[5]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[4]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[3]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[2]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[1]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'IN[0]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+WARN  (EX2565) : Input 'miso' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":400)
+Compiling module 'gw_gao'("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\gwsynthesis\RTL_GAO\gw_gao_top.v":1)
+Compiling module 'GW_JTAG'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\gw_jtag.v":1)
+Compiling module '**'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_CON\gw_con_top_138.v":396)
+Compiling module '**'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Compiling module '**'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_mem_ctrl.v":1256)
+Extracting RAM for identifier '**'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_mem_ctrl.v":1256)
+Compiling module '**'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_crc32.v":74)
+Compiling module '**'("E:\FPGA_EDA\Gowin_S\Gowin\Gowin_V1.9.11.02_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v":374)
+Trying to combine GAO to RTL design
+NOTE  (EX0101) : Current top module is "CPU_Liet2_Top"
+WARN  (EX0200) : Property "syn_ramstyle" set invalid for "mem"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\uart_y\fifo.v":16)
+WARN  (EX0211) : The output port "High_CLK" of module "SYS_CLK" has no driver, assigning undriven bits to Z, simulation mismatch possible("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\SYS_CLK.v":4)
+WARN  (EX0211) : The output port "MISO_SLAVE" of module "SPI_MASTER_Top" has no driver, assigning undriven bits to Z, simulation mismatch possible("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\spi_master\spi_master.v":978)
+WARN  (EX0211) : The output port "clk_out" of module "CPU_Liet2_Top" has no driver, assigning undriven bits to Z, simulation mismatch possible("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":6)
+[5%] Running netlist conversion ...
+Running device independent optimization ...
+[10%] Optimizing Phase 0 completed
+[15%] Optimizing Phase 1 completed
+[25%] Optimizing Phase 2 completed
+Running inference ...
+[30%] Inferring Phase 0 completed
+[40%] Inferring Phase 1 completed
+[50%] Inferring Phase 2 completed
+[55%] Inferring Phase 3 completed
+Running technical mapping ...
+[60%] Tech-Mapping Phase 0 completed
+[65%] Tech-Mapping Phase 1 completed
+[75%] Tech-Mapping Phase 2 completed
+WARN  (AG0100) : Find logical loop signal : "n10"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n117"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n168"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[25]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[25]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[25]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[25]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n10"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n11"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n119"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n174"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[24]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[24]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[24]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[24]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n11"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n12"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n121"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n178"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[23]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[23]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[23]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[23]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n12"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n13"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n123"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n182"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[22]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[22]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[22]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[22]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n13"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n14"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n125"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n186"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[21]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[21]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[21]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[21]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n14"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n15"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n127"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n190"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[20]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[20]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[20]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[20]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n15"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n16"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n129"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n194"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[19]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[19]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[19]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[19]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n16"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n17"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n131"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n198"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[18]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[18]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[18]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[18]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n17"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n18"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n133"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n202"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[17]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[17]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[17]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[17]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n18"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n19"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n135"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n206"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[16]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[16]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[16]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[16]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n19"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n20"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n137"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n210"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[15]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[15]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[15]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[15]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n20"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n21"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n139"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n214"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[14]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[14]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[14]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[14]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n21"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n22"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n141"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n218"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[13]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[13]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[13]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[13]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n22"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n23"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n143"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n222"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[12]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[12]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[12]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[12]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n23"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n24"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n145"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n226"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[11]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[11]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[11]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[11]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n24"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n25"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n147"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n230"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[10]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[10]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[10]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[10]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n25"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n26"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n149"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n234"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[9]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[9]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[9]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[9]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n26"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n27"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n151"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n238"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[8]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[8]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[8]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[8]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n27"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n28"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n153"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n242"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[7]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[7]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[7]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[7]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n28"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n29"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n155"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n246"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[6]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[6]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[6]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[6]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n29"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n30"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n157"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n250"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[5]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[5]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[5]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[5]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n30"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n31"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n159"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n254"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[4]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[4]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[4]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[4]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n31"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n32"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n161"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n258"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[3]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[3]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[3]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[3]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n32"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n33"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n163"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n262"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[2]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[2]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[2]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[2]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n33"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n34"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n165"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n266"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[1]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[1]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[1]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[1]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n34"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "n35"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0100) : Find logical loop signal : "n167"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n270"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[0]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[0]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[0]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[0]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "n35"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":17)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[25]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[25]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[25]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[24]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[24]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[24]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[23]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[23]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[23]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[22]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[22]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[22]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[21]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[21]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[21]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[20]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[20]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[20]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[19]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[19]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[19]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[18]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[18]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[18]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[17]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[17]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[17]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[16]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[16]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[16]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[15]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[15]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[15]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[14]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[14]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[14]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[13]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[13]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[13]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[12]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[12]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[12]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[11]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[11]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[11]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[10]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[10]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[10]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[9]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[9]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[9]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[8]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[8]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[8]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[7]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[7]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[7]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[6]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[6]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[6]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[5]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[5]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[5]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[4]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[4]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[4]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[3]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[3]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[3]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[2]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[2]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[2]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[1]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[1]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[1]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+WARN  (AG0100) : Find logical loop signal : "pc_out[0]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[0]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0100) : Find logical loop signal : "pc_out[0]"("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\PC.v":24)
+WARN  (AG0101) : The netlist is not one directed acyclic graph
+[80%] Tech-Mapping Phase 3 completed
+[90%] Tech-Mapping Phase 4 completed
+WARN  (NL0002) : The module "CU" instantiated to "CU_inst" is swept in optimizing("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2_Top.v":212)
+WARN  (NL0002) : The module "SPI_MASTER_Top" instantiated to "spi" is swept in optimizing("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\IO.v":99)
+WARN  (NL0002) : The module "~spi_master.SPI_MASTER_Top" instantiated to "u_spi_master" is swept in optimizing("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\spi_master\spi_master.v":998)
+WARN  (NL0002) : The module "baud_gen" instantiated to "u_bg" is swept in optimizing("F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\uart_y\uart_top.v":42)
+[95%] Generate netlist file "F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\gwsynthesis\CPU_Liet2.vg" completed
+WARN  (CK3000) : The clock "IO_inst/n884_118"'s frequency does not match hdmi_srt/Gowin_PLL_inst/PLL_inst's param "FCLKIN = "50""
+[100%] Generate report file "F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\gwsynthesis\CPU_Liet2_syn.rpt.html" completed
+GowinSynthesis finish
+Reading netlist file: "F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\gwsynthesis\CPU_Liet2.vg"
+Parsing netlist file "F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\gwsynthesis\CPU_Liet2.vg" completed
+WARN  (PA1019) : Invalid VCO frequency 'FCLKIN*FBDIV_SEL*(MDIV_SEL+MDIV_FRAC_SEL/8)/IDIV_SEL' to 'PLL_inst'(PLL) set by 'Gowin_PLL' of module, suitable range is from 650MHz to 1300MHz.
+Processing netlist completed
+Reading constraint file: "F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\src\CPU_Liet2.cst"
+Physical Constraint parsed completed
+Running placement......
+[10%] Placement Phase 0 completed
+[20%] Placement Phase 1 completed
+[30%] Placement Phase 2 completed
+WARN  (TA1132) :  'clk_in' was determined to be a clock but was not created.
+WARN  (TA1132) :  'clk_modk' was determined to be a clock but was not created.
+WARN  (TA1132) :  'tck_pad_i' was determined to be a clock but was not created.
+WARN  (TA1132) :  'n884_118' was determined to be a clock but was not created.
+WARN  (TA1132) :  'n884_116' was determined to be a clock but was not created.
+WARN  (TA1118) : the clock "n884_118"'s frequency does not match hdmi_srt/Gowin_PLL_inst/PLL_inst's param "FCLKIN = "50""
+[50%] Placement Phase 3 completed
+Running routing......
+[60%] Routing Phase 0 completed
+[70%] Routing Phase 1 completed
+[80%] Routing Phase 2 completed
+WARN  (PR1014) : Generic routing resource will be used to clock signal 'clk_in_d' by the specified constraint. And then it may lead to the excessive delay or skew
+[90%] Routing Phase 3 completed
+Running timing analysis......
+[95%] Timing analysis completed
+Placement and routing completed
+Bitstream generation in progress......
+Bitstream generation completed
+Running power analysis......
+[100%] Power analysis completed
+Generate file "F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\pnr\CPU_Liet2.power.html" completed
+Generate file "F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\pnr\CPU_Liet2.pin.html" completed
+Generate file "F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\pnr\CPU_Liet2.rpt.html" completed
+Generate file "F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\pnr\CPU_Liet2.rpt.txt" completed
+Generate file "F:\project\FPGA\CPU_Liet2_138K\CPU_Liet2_138K\impl\pnr\CPU_Liet2.tr.html" completed
+Sun Dec 13 20:43:52 2026
+

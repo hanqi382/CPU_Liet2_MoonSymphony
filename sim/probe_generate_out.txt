@@ -1,0 +1,58 @@
+﻿生成: f:\project\FPGA\CPU_Liet2_138K\ASM\sd_ddr_probe_cond.bin  (305 words, 1220 字节)
+P_ST=19 P_DDR=25 P_CNT=33 P_SD=41
+--- labels ---
+     8  CLR
+   148  LOOP
+   150  H1
+   154  H1d
+   155  T2
+   159  T2d
+   186  H3
+   190  H3d
+   191  T4
+   195  T4d
+   205  P5
+   206  P5i
+   214  ROK
+   229  TMO
+   241  SDD
+   247  H6
+   251  H6d
+   252  T7
+   256  T7d
+   268  P8
+   269  P8i
+   277  WOK
+   281  WTMO
+   293  CONT
+   296  SKIP
+   299  D1
+   300  D2
+--- jumps ---
+  word   10 -> CLR @ 8
+  word  150 -> H1d @ 154
+  word  153 -> H1 @ 150
+  word  155 -> T2d @ 159
+  word  158 -> T2 @ 155
+  word  186 -> H3d @ 190
+  word  189 -> H3 @ 186
+  word  191 -> T4d @ 195
+  word  194 -> T4 @ 191
+  word  208 -> ROK @ 214
+  word  210 -> P5i @ 206
+  word  212 -> P5 @ 205
+  word  213 -> TMO @ 229
+  word  228 -> SDD @ 241
+  word  247 -> H6d @ 251
+  word  250 -> H6 @ 247
+  word  252 -> T7d @ 256
+  word  255 -> T7 @ 252
+  word  271 -> WOK @ 277
+  word  273 -> P8i @ 269
+  word  275 -> P8 @ 268
+  word  276 -> WTMO @ 281
+  word  280 -> CONT @ 293
+  word  294 -> SKIP @ 296
+  word  301 -> D2 @ 300
+  word  303 -> D1 @ 299
+  word  304 -> LOOP @ 148

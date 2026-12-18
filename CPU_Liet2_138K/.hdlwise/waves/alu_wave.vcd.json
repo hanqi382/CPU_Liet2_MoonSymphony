@@ -1,0 +1,13 @@
+{
+  "signals": [
+    {"path": "TB_ALU.Result", "radix": "HEX"},
+    {"path": "TB_ALU.A", "radix": "HEX"},
+    {"path": "TB_ALU.B", "radix": "HEX"},
+    {"path": "TB_ALU.EN", "radix": "BINARY"},
+    {"path": "TB_ALU.Immediate", "radix": "HEX"},
+    {"path": "TB_ALU.Opcode", "radix": "HEX"},
+    {"path": "TB_ALU.imm", "radix": "BINARY"}
+  ],
+  "primaryCursor": 80000,
+  "secondaryCursor": -1
+}

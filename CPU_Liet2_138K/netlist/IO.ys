@@ -1,0 +1,8 @@
+read_verilog -sv -formal -overwrite {workspace}/src/uart_y/uart_top.v
+read_verilog -sv -formal -overwrite {workspace}/src/uart_y/uart_tick.v
+read_verilog -sv -formal -overwrite {workspace}/src/uart_y/uart_rx.v
+read_verilog -sv -formal -overwrite {workspace}/src/uart_y/fifo.v
+read_verilog -sv -formal -overwrite {workspace}/src/uart_y/uart_tx.v
+read_verilog -sv -formal -overwrite {workspace}/src/IO.v
+design -reset-vlog; proc;
+write_json {workspace}/netlist/IO.json

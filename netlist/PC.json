@@ -1,0 +1,238 @@
+{
+  "creator": "Yosys 0.60+51 (git sha1 64a933d77-dirty, clang++ 18.1.2-wasi-sdk -O3)",
+  "modules": {
+    "PC": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:1.1-23.10"
+      },
+      "ports": {
+        "clk": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "rst": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "hold": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "pc_jump_en": {
+          "direction": "input",
+          "bits": [ 5 ]
+        },
+        "jump_byte_mode": {
+          "direction": "input",
+          "bits": [ 6 ]
+        },
+        "pc_in": {
+          "direction": "input",
+          "bits": [ 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38 ]
+        },
+        "pc_out": {
+          "direction": "output",
+          "bits": [ 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64 ]
+        }
+      },
+      "cells": {
+        "$add$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:20$5": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000011010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000011010"
+          },
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:20.23-20.36"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64 ],
+            "B": [ "1" ],
+            "Y": [ 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90 ]
+          }
+        },
+        "$procdff$15": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000000000000000000000",
+            "CLK_POLARITY": "0",
+            "WIDTH": "00000000000000000000000000011010"
+          },
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:14.5-22.8"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116 ],
+            "Q": [ 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64 ]
+          }
+        },
+        "$procmux$6": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000011010"
+          },
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:19.22-19.27|/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:19.18-21.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90 ],
+            "B": [ 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64 ],
+            "S": [ 4 ],
+            "Y": [ 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142 ]
+          }
+        },
+        "$procmux$9": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000011010"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:17.22-17.32|/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:17.18-21.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142 ],
+            "B": [ 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168 ],
+            "S": [ 5 ],
+            "Y": [ 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116 ]
+          }
+        },
+        "$ternary$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:11$1": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:11.29-11.74"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38 ],
+            "B": [ 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, "0", "0" ],
+            "S": [ 6 ],
+            "Y": [ 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174 ]
+          }
+        }
+      },
+      "netnames": {
+        "$0\\pc_out[25:0]": {
+          "hide_name": 1,
+          "bits": [ 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:14.5-22.8"
+          }
+        },
+        "$add$/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:20$5_Y": {
+          "hide_name": 1,
+          "bits": [ 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:20.23-20.36"
+          }
+        },
+        "$procmux$6_Y": {
+          "hide_name": 1,
+          "bits": [ 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142 ],
+          "attributes": {
+          }
+        },
+        "clk": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:2.11-2.14"
+          }
+        },
+        "hold": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:4.11-4.15"
+          }
+        },
+        "jump_byte_mode": {
+          "hide_name": 0,
+          "bits": [ 6 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:6.11-6.25"
+          }
+        },
+        "pc_in": {
+          "hide_name": 0,
+          "bits": [ 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:7.18-7.23"
+          }
+        },
+        "pc_jump_en": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:5.11-5.21"
+          }
+        },
+        "pc_out": {
+          "hide_name": 0,
+          "bits": [ 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:8.23-8.29"
+          }
+        },
+        "pc_target": {
+          "hide_name": 0,
+          "bits": [ 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:11.17-11.26",
+            "unused_bits": "26 27 28 29 30 31"
+          }
+        },
+        "rst": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "/f/project/FPGA/CPU_Liet2_138K/CPU_Liet2_138K/src/PC.v:3.11-3.14"
+          }
+        }
+      }
+    }
+  }
+}
