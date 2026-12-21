@@ -1,8 +1,8 @@
 #include "text.isa"
 
 
-uart_put r6
-uart_puct r6
+sys_uart_rx r6
+sys_uart_tx r6
 outdio r6
 
 

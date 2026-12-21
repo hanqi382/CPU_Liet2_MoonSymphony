@@ -962,13 +962,13 @@ impl Gen {
             "__uart" => {
                 check_args(name, args, 1)?;
                 self.eval(&args[0])?;
-                // uart_puct r1 = 直接映射 UART 发送（opcode 1000，取 B_DBUS 低 8 位）
-                self.emit("uart_puct r1".into());
+                // sys_uart_tx r1 = 直接映射 UART 发送（opcode 1000，取 B_DBUS 低 8 位）
+                self.emit("sys_uart_tx r1".into());
             }
             "__uart_get" => {
                 check_args(name, args, 0)?;
-                // uart_put r1 = 直接映射 UART 接收（opcode 1001，写回 Destination）
-                self.emit("uart_put r1".into());
+                // sys_uart_rx r1 = 直接映射 UART 接收（opcode 1001，写回 Destination）
+                self.emit("sys_uart_rx r1".into());
             }
             "__hdmi" => {
                 check_args(name, args, 2)?;

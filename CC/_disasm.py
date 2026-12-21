@@ -12,7 +12,7 @@ for i in range(n):
     dest = (w>>20)&0xF
     op = (w>>24)&0xF
     if mode == 0:
-        names = {1:"in",2:"out",3:"keyboard",4:"screen",5:"time_0",6:"time_1",7:"counter",8:"uart_puct",9:"uart_put",10:"outdio",11:"hdmi_str",13:"tmr_rd"}
+        names = {1:"in",2:"out",3:"keyboard",4:"screen",5:"time_0",6:"time_1",7:"counter",8:"sys_uart_tx",9:"sys_uart_rx",10:"outdio",11:"hdmi_str",13:"tmr_rd"}
         desc = f"IO.{names.get(op,str(op))} dest={dest} a={arga} b={argb} imm={imm}"
     elif mode == 1:
         names = {0:"nand",1:"or",2:"and",3:"nor",4:"add",5:"sub",6:"xor",7:"lsl",8:"lsr",9:"asr",10:"cmp"}

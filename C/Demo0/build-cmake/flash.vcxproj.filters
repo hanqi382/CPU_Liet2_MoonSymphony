@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="F:\project\FPGA\CPU_Liet2_138K\C\Demo0\build-cmake\CMakeFiles\8420592d3bd8bbfe3ff6b448877e88f9\flash.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\project\FPGA\CPU_Liet2_138K\C\Demo0\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="F:\project\FPGA\CPU_Liet2_138K\C\Demo0\build-cmake\CMakeFiles\flash" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{9AFB8B0D-B5C0-3867-BAEB-6ADA300156CC}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

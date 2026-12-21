@@ -35,10 +35,11 @@ CFG_TMR0_ISR = 0b1100
 CFG_TMR1_ISR = 0b1101
 CFG_TMR2_ISR = 0b1110
 CFG_TMR3_ISR = 0b1111
-; 中断设置值：bit15=该通道中断使能，bit4:0=该通道上报的 ISR_ID
+; 中断设置值：bit15=该通道中断使能，bit7:0=该通道上报的 ISR_ID（0~255）
 TMR_ISR_EN = 0b1000000000000000
-CFG_ISR = 0b0010
-CFG_ISR_R = 0b0011
+CFG_ISR     = 0b0010    ; 单指令形式：ArgA=中断号(0~15)、Data[15:0]=入口
+CFG_ISR_ID  = 0b0001    ; 写中断号：Data 整块存入影子寄存器
+CFG_ISR_VEC = 0b0011    ; 写入口地址：号取 CFG_ISR_ID 的影子值、Data[25:0]=入口
 
 ; CFG_CPU 功能位，可按位或组合
 CPU_COND_DIRECT = 0b0000000000000010
@@ -69,10 +70,10 @@ out [{a:u16}]=>0b00010010@0b00000000@a
 outdio {a:u4}=>0b00001010@0b000000000000@a@0b00000000
 outdio [{a:u16}]=>0b00011010@0b00000000@a
 
-uart_puct {a:u4}=>0b00001000@0b000000000000@a@0b00000000
-uart_puct [{a:u16}]=>0b00011000@0b00000000@a
+sys_uart_tx {a:u4}=>0b00001000@0b000000000000@a@0b00000000
+sys_uart_tx [{a:u16}]=>0b00011000@0b00000000@a
 
-uart_put {a:u4}=>0b00001001@a@0b00000000000000000000
+sys_uart_rx {a:u4}=>0b00001001@a@0b00000000000000000000
 
 ; 定时器读出：索引 = 寄存器选择<<5 | 通道号（00 计数器，01 周期，10 占空比，11 中断配置）
 ; 例：tmr_rd r1, [0x05]  → 读通道 5 的当前计数器
@@ -167,10 +168,16 @@ cpumode CFG_TMR0_ISR,{ch:u3},[{v:u16}]=>0b10010000@0b1100@0b0@ch@v
 cpumode CFG_TMR1_ISR,{ch:u3},[{v:u16}]=>0b10010000@0b1101@0b0@ch@v
 cpumode CFG_TMR2_ISR,{ch:u3},[{v:u16}]=>0b10010000@0b1110@0b0@ch@v
 cpumode CFG_TMR3_ISR,{ch:u3},[{v:u16}]=>0b10010000@0b1111@0b0@ch@v
-; ISR 向量配置：中断号放 [19:16]，入口字地址放 [15:0]，一条指令完成。
+; ISR 向量配置（一条指令形式）：中断号放 [19:16]（只能 0~15），入口字地址放 [15:0]。
 cpumode CFG_ISR,{id:u4},[{vec:u16}]=>0b10010000@0b0010@id@vec
-; 寄存器形式：bit28=0，Data 取寄存器值，Data[31:27]=中断号，Data[25:0]=入口地址。
-cpumode CFG_ISR,{r:u4}=>0b10000000@0b0011@r@0b0000@0b0000@0b00000000
+; 号与地址分离（推荐）：先 CFG_ISR_ID 把中断号存进影子寄存器（完整 32 位，
+; 实际取低 8 位做索引），再由 CFG_ISR_VEC 提交入口字地址（Data[25:0]）。
+;   cpumode CFG_ISR_ID, r1         ; 号 0~65535 任一寄存器值
+;   cpumode CFG_ISR_VEC, [0x300]   ; 向量 r1 → 0x300
+cpumode CFG_ISR_ID,{r:u4}=>0b10000000@0b0001@r@0b0000@0b0000@0b00000000
+cpumode CFG_ISR_ID,[{n:u16}]=>0b10010000@0b0001@0b0000@n
+cpumode CFG_ISR_VEC,[{vec:u16}]=>0b10010000@0b0011@0b0000@vec
+cpumode CFG_ISR_VEC,{r:u4}=>0b10000000@0b0011@r@0b0000@0b0000@0b00000000
 CONDIMM_SET=>0b10010000@0b0000@0b0000@0b0000000000000010
 CONDIMM_RESET=>0b10010000@0b0000@0b0000@0b0000000000000000
 JMPOFFSET_SET=>0b10010000@0b0000@0b0000@0b0000000000000100
@@ -203,42 +210,250 @@ ret=>0b01101011@0b000000000000000000000000
 
 neg {a:u4},{b:u4}=>0b00100101@a@b@0b0000@0b0000@0b00000000
 not {a:u4},{b:u4}=>0b00100011@a@b@0b0000@0b0000@0b00000000
+
+; 通用配置区写：配置区号直接写在 Dest[23:20]，与 CFG_* 别名写法等价
+;   cpumode 1, r1          配置区 1（影子中断号）← r1
+;   cpumode 1, [200]       配置区 1 ← 立即数 200
+cpumode {a:u4},[{v:u16}]=>0b10010000@a@0b0000@v
+cpumode {a:u4},{r:u4}=>0b10000000@a@r@0b0000@0b0000@0b00000000
 }
 ; ---- ISA 定义结束 ----
 
     cpumode CFG_CPU, [CPU_COND_DIRECT | CPU_JUMP_BYTE]
+    mov zr, 0x0
+    mov zr, 0x1
+    mov zr, 0x2
+    mov zr, 0x3
+    mov zr, 0x4
+    mov zr, 0x5
+    mov zr, 0x6
+    mov zr, 0x7
 
 _start:
     mov sp, 0x400
+    mov r2, 0x300
+    store_32 zr, zr, r2
     call [main]
 _halt:
     IF_JMP [_halt]
+
+; ---- 函数 L2_GpioInit ----
+L2_GpioInit:
+    push r13
+    add r13, sp, [0]
+_L1:
+    add sp, r13, [0]
+    pop r13
+    ret
+
+; ---- 函数 L2_GpioSetDir ----
+L2_GpioSetDir:
+    push r13
+    add r13, sp, [0]
+    add r2, r13, [1]
+    load_8 r1, r2
+    add r2, r13, [0]
+    load_32 r1, r2
+_L2:
+    add sp, r13, [0]
+    pop r13
+    ret
+
+; ---- 函数 L2_GpioWritePin ----
+L2_GpioWritePin:
+    push r13
+    add r13, sp, [0]
+    add r2, r13, [1]
+    load_8 r1, r2
+    add r2, r13, [0]
+    load_8 r1, r2
+_L3:
+    add sp, r13, [0]
+    pop r13
+    ret
+
+; ---- 函数 L2_GpioReadPin ----
+L2_GpioReadPin:
+    push r13
+    add r13, sp, [0]
+    add r2, r13, [0]
+    load_8 r1, r2
+    mov r1, 0x0
+    IF_JMP [_L4]
+_L4:
+    add sp, r13, [0]
+    pop r13
+    ret
 
 ; ---- 函数 main ----
 main:
     push r13
     add r13, sp, [0]
-    mov r2, 0
-    mov r3, 0x20
-    mov r4, 0x100
-_L2:
-    hdmi_str r2, r3
-    add r2, r2, [1]
-    IF_LT r2, r4, [_L2]
+    sub sp, sp, [1]
+    mov r1, 0x0
+    sub r2, r13, [1]
+    store_32 zr, r1, r2
     mov r1, 0x0
     push r1
+    sub r2, r13, [1]
+    pop r1
+    store_32 zr, r1, r2
+_L6:
+    sub r2, r13, [1]
+    load_32 r1, r2
+    push r1
+    mov r1, 0xA
+    add r2, r1, [0]
+    pop r1
+    IF_GE r1, r2, [_L8]
+    sub r2, r13, [1]
+    load_32 r1, r2
+    call [_rt_putdec]
+    mov r1, 0xA
+    call [_rt_putchar]
+_L7:
+    sub r2, r13, [1]
+    push r2
+    load_32 r1, r2
+    add r1, r1, [1]
+    pop r2
+    store_32 zr, r1, r2
+    sub r1, r1, [1]
+    IF_JMP [_L6]
+_L8:
     mov r1, 0x48
-    pop r2
-    hdmi_str r2, r1
-    mov r1, 0x1
-    push r1
-    mov r1, 0x69
-    pop r2
-    hdmi_str r2, r1
+    call [_rt_putchar]
+    mov r1, 0x65
+    call [_rt_putchar]
+    mov r1, 0x6C
+    call [_rt_putchar]
+    mov r1, 0x6C
+    call [_rt_putchar]
+    mov r1, 0x6F
+    call [_rt_putchar]
+    mov r1, 0x20
+    call [_rt_putchar]
+    mov r1, 0x57
+    call [_rt_putchar]
+    mov r1, 0x6F
+    call [_rt_putchar]
+    mov r1, 0x72
+    call [_rt_putchar]
+    mov r1, 0x6C
+    call [_rt_putchar]
+    mov r1, 0x64
+    call [_rt_putchar]
+    mov r1, 0x20
+    call [_rt_putchar]
+    mov r1, 0x46
+    call [_rt_putchar]
+    mov r1, 0x50
+    call [_rt_putchar]
+    mov r1, 0x47
+    call [_rt_putchar]
+    mov r1, 0x41
+    call [_rt_putchar]
+    mov r1, 0x73
+    call [_rt_putchar]
+    mov r1, 0x31
+    call [_rt_putchar]
+    mov r1, 0x32
+    call [_rt_putchar]
+    mov r1, 0x33
+    call [_rt_putchar]
+    mov r1, 0x21
+    call [_rt_putchar]
+    mov r1, 0xA
+    call [_rt_putchar]
     mov r1, 0x0
-    IF_JMP [_L1]
-_L1:
+    IF_JMP [_L5]
+_L5:
     add sp, r13, [0]
     pop r13
+    ret
+
+; ---- 函数 add ----
+add:
+    push r13
+    add r13, sp, [0]
+    add r2, r13, [1]
+    load_32 r1, r2
+    push r1
+    add r2, r13, [0]
+    load_32 r1, r2
+    add r2, r1, [0]
+    pop r1
+    add r1, r1, r2
+    call [_rt_putdec]
+    mov r1, 0xA
+    call [_rt_putchar]
+_L9:
+    add sp, r13, [0]
+    pop r13
+    ret
+
+; ---- 运行时: 除法 r1 = r1 / r2, r2 = 余数（破坏 r3-r6）----
+_rt_div:
+    mov r3, 0
+    mov r4, 0
+    mov r5, 32
+_rt_div_loop:
+    lsr r6, r1, [31]
+    lsl r3, r3, [1]
+    or r3, r3, r6
+    lsl r1, r1, [1]
+    lsl r4, r4, [1]
+    IF_LT r3, r2, [_rt_div_skip]
+    sub r3, r3, r2
+    add r4, r4, [1]
+_rt_div_skip:
+    sub r5, r5, [1]
+    mov r6, 0
+    IF_NE r5, r6, [_rt_div_loop]
+    add r1, r4, [0]
+    add r2, r3, [0]
+    ret
+
+; ---- 运行时: 标准输出（printf/puts/putchar 映射到 HDMI）----
+_rt_putchar:
+    mov r2, 0x300
+    load_32 r3, r2
+    hdmi_str r3, r1
+    add r3, r3, [1]
+    store_32 zr, r3, r2
+    ret
+_rt_putdec:
+    mov r7, r1
+    mov r8, 0
+    IF_GE r7, r8, [_rt_putdec_pos]
+    mov r1, 0x2D
+    call [_rt_putchar]
+    sub r7, zr, r7
+_rt_putdec_pos:
+    mov r8, 0
+    IF_NE r7, r8, [_rt_putdec_nz]
+    mov r1, 0x30
+    call [_rt_putchar]
+    ret
+_rt_putdec_nz:
+    mov r9, 0
+_rt_putdec_push:
+    mov r1, r7
+    mov r2, 10
+    call [_rt_div]
+    sub sp, sp, [1]
+    store_32 zr, r2, sp
+    add r9, r9, [1]
+    mov r7, r1
+    mov r8, 0
+    IF_NE r7, r8, [_rt_putdec_push]
+_rt_putdec_pop:
+    load_32 r1, sp
+    add sp, sp, [1]
+    add r1, r1, [0x30]
+    call [_rt_putchar]
+    sub r9, r9, [1]
+    mov r8, 0
+    IF_NE r9, r8, [_rt_putdec_pop]
     ret
 

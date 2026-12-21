@@ -2,10 +2,12 @@
 
 use crate::ast::*;
 use crate::lexer::{Tok, Token};
+use std::collections::HashMap;
 
 pub struct Parser {
     toks: Vec<Token>,
     pos: usize,
+    typedefs: HashMap<String, Type>,
 }
 
 // 二元运算符优先级（数值越大绑定越紧）
@@ -31,7 +33,7 @@ const BINOPS: &[(&str, u8)] = &[
 ];
 
 pub fn parse(toks: Vec<Token>) -> Result<Program, String> {
-    let mut p = Parser { toks, pos: 0 };
+    let mut p = Parser { toks, pos: 0, typedefs: HashMap::new() };
     p.program()
 }
 
@@ -105,43 +107,165 @@ impl Parser {
     }
 
     fn is_type_start(&self) -> bool {
-        matches!(self.peek(), Tok::Ident(s) if s == "int" || s == "char" || s == "void")
+        match self.peek() {
+            Tok::Ident(s) if s == "int" || s == "char" || s == "void"
+                || s == "unsigned" || s == "signed" || s == "short" || s == "long"
+                || s == "const" || s == "volatile" => true,
+            Tok::Ident(s) => self.typedefs.contains_key(s),
+            _ => false,
+        }
     }
 
     fn parse_base_type(&mut self) -> Result<Type, String> {
         let line = self.line();
-        match self.bump() {
-            Tok::Ident(s) if s == "int" => Ok(Type::Int),
-            Tok::Ident(s) if s == "char" => Ok(Type::Char),
-            Tok::Ident(s) if s == "void" => Ok(Type::Void),
-            other => Err(format!("第 {} 行：期望类型，实际是 {:?}", line, other)),
+        let mut result: Option<Type> = None;
+        let mut saw_modifier = false;
+        loop {
+            match self.peek().clone() {
+                Tok::Ident(s) if s == "unsigned" || s == "signed" => {
+                    saw_modifier = true;
+                    self.bump();
+                }
+                Tok::Ident(s) if s == "long" || s == "short" => {
+                    saw_modifier = true;
+                    self.bump();
+                    if result.is_none() {
+                        result = Some(Type::Int);
+                    }
+                }
+                Tok::Ident(s) if s == "const" || s == "volatile" => {
+                    self.bump();
+                }
+                Tok::Ident(s) if s == "int" => {
+                    self.bump();
+                    result = Some(match result {
+                        Some(Type::Char) => Type::Char,
+                        _ => Type::Int,
+                    });
+                }
+                Tok::Ident(s) if s == "char" => {
+                    self.bump();
+                    result = Some(Type::Char);
+                }
+                Tok::Ident(s) if s == "void" => {
+                    self.bump();
+                    result = Some(Type::Void);
+                }
+                Tok::Ident(s) => {
+                    if let Some(t) = self.typedefs.get(&s).cloned() {
+                        self.bump();
+                        result = Some(t);
+                    } else {
+                        break;
+                    }
+                }
+                _ => break,
+            }
         }
+        match result {
+            Some(t) => Ok(t),
+            None if saw_modifier => Ok(Type::Int),
+            None => Err(format!("第 {} 行：期望类型，实际是 {:?}", line, self.peek())),
+        }
+    }
+
+    fn skip_enum_body(&mut self) -> Result<(), String> {
+        while !self.at_punct("}") {
+            if matches!(self.peek(), Tok::Eof) {
+                return Err(format!("第 {} 行：enum 没有闭合", self.line()));
+            }
+            self.bump();
+        }
+        self.expect_punct("}")?;
+        Ok(())
     }
 
     fn program(&mut self) -> Result<Program, String> {
         let mut globals = Vec::new();
         let mut funcs = Vec::new();
         while !matches!(self.peek(), Tok::Eof) {
+            let mut is_typedef = false;
+            let mut is_extern = false;
+            loop {
+                if self.eat_kw("typedef") {
+                    is_typedef = true;
+                    continue;
+                }
+                if self.eat_kw("extern") {
+                    is_extern = true;
+                    continue;
+                }
+                if self.eat_kw("static") || self.eat_kw("inline") {
+                    continue;
+                }
+                break;
+            }
+
+            // typedef enum { ... } Name; / enum Name { ... };
+            if self.at_kw("enum") {
+                self.bump();
+                if !self.at_punct("{") {
+                    if matches!(self.peek(), Tok::Ident(_)) {
+                        self.bump();
+                    }
+                }
+                if self.eat_punct("{") {
+                    self.skip_enum_body()?;
+                }
+                if is_typedef {
+                    let name = self.expect_ident()?;
+                    self.typedefs.insert(name, Type::Int);
+                    while self.eat_punct(",") {
+                        let n = self.expect_ident()?;
+                        self.typedefs.insert(n, Type::Int);
+                    }
+                }
+                self.expect_punct(";")?;
+                continue;
+            }
+
             let base = self.parse_base_type()?;
-            // 函数指针返回值等复杂写法不支持，先探测 name 后是否为 '('
             let mut ty = base.clone();
-            let mut stars = 0;
             while self.eat_punct("*") {
                 ty = Type::Ptr(Box::new(ty));
-                stars += 1;
             }
-            let _ = stars;
             let name = self.expect_ident()?;
+
+            if is_typedef {
+                self.typedefs.insert(name, ty.clone());
+                while self.eat_punct(",") {
+                    let mut t2 = ty.clone();
+                    while self.eat_punct("*") {
+                        t2 = Type::Ptr(Box::new(t2));
+                    }
+                    let n2 = self.expect_ident()?;
+                    self.typedefs.insert(n2, t2);
+                }
+                self.expect_punct(";")?;
+                continue;
+            }
+
             if self.at_punct("(") {
                 self.bump();
                 let params = self.parse_params()?;
                 if self.eat_punct(";") {
-                    // 原型声明：忽略
                     continue;
+                }
+                if is_extern {
+                    return Err(format!("第 {} 行：extern 函数不能有函数体", self.line()));
                 }
                 let body = self.parse_block()?;
                 funcs.push(Func { name, ret: ty, params, body });
             } else {
+                if is_extern {
+                    while !self.eat_punct(";") {
+                        if matches!(self.peek(), Tok::Eof) {
+                            return Err(format!("第 {} 行：extern 声明未结束", self.line()));
+                        }
+                        self.bump();
+                    }
+                    continue;
+                }
                 let (dty, len, init) = self.parse_declarator_tail(ty)?;
                 self.check_global_init(&dty, len, &init)?;
                 globals.push(GlobalVar { ty: dty, name, len, init });
@@ -513,7 +637,13 @@ impl Parser {
     }
 
     fn type_follows_paren(&self) -> bool {
-        matches!(self.peek_at(1), Tok::Ident(s) if s == "int" || s == "char" || s == "void")
+        match self.peek_at(1) {
+            Tok::Ident(s) if s == "int" || s == "char" || s == "void"
+                || s == "unsigned" || s == "signed" || s == "short" || s == "long"
+                || s == "const" || s == "volatile" => true,
+            Tok::Ident(s) => self.typedefs.contains_key(s),
+            _ => false,
+        }
     }
 
     fn postfix(&mut self) -> Result<Expr, String> {

@@ -59,8 +59,8 @@ customasm          → .bin 机器码
 | `__nop()` | `nop` | 空操作 |
 | `__halt()` | - | 停机/死循环 |
 | `__outdio(v)` | `outdio` | 输出到 DIO 外设（LED 等） |
-| `__uart(ch)` | `uart_put` | UART 输出字符 |
-| `__uart_get()` | - | UART 读取 |
+| `__uart(ch)` | `sys_uart_tx` | UART 发送字符 |
+| `__uart_get()` | `sys_uart_rx` | UART 接收字符 |
 | `__hdmi(addr, ch)` | `hdmi_str` | HDMI 字符显示（地址+字符） |
 | `__clear_screen()` | `screen` | 清屏 |
 | `__delay(n)` | - | 软件延时 |

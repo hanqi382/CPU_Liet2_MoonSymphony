@@ -1,0 +1,5 @@
+F:/project/FPGA/CPU_Liet2_138K/C/Demo0/build-cmake/CMakeFiles/app.dir
+F:/project/FPGA/CPU_Liet2_138K/C/Demo0/build-cmake/CMakeFiles/flash.dir
+F:/project/FPGA/CPU_Liet2_138K/C/Demo0/build-cmake/CMakeFiles/lietlib_ide_index.dir
+F:/project/FPGA/CPU_Liet2_138K/C/Demo0/build-cmake/CMakeFiles/ALL_BUILD.dir
+F:/project/FPGA/CPU_Liet2_138K/C/Demo0/build-cmake/CMakeFiles/ZERO_CHECK.dir

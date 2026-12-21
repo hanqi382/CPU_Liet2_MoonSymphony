@@ -1,9 +1,14 @@
 #include <stdio.h>
+#include "third_party_amalgamation.c"
+#include "lietlib.h"
+#include "liet_parport.h"
 int main() {
-    int i = 0;
-    for (i = 0; i < 10; i++) {
-        printf("%d\n", i);
+    while (1) {
+        L2_Delay(500);
+        L2_ParportWritePin(0, 1);
+        L2_Delay(500);
+        L2_ParportWritePin(7, 0);
     }
-    printf("Hello World FPGAs123!\n");
+
     return 0;
 }

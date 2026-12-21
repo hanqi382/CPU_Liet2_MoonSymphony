@@ -1,0 +1,28 @@
+^F:\PROJECT\FPGA\CPU_LIET2_138K\C\DEMO0\BUILD-CMAKE\CMAKEFILES\B3D4D26CF3590C9AC687B692BDB3D846\MAIN.BIN.RULE
+setlocal
+F:\project\FPGA\CPU_Liet2_138K\CC\target\release\ccliet.exe F:/project/FPGA/CPU_Liet2_138K/C/Demo0/main.c -I F:/project/FPGA/CPU_Liet2_138K/C/Demo0/lietlib/Inc -I F:/project/FPGA/CPU_Liet2_138K/C/Demo0/third_party/myadd --isa F:/project/FPGA/CPU_Liet2_138K/ASM/text.isa --runtime F:/project/FPGA/CPU_Liet2_138K/C/Demo0/lietlib/Src/liet_core.asm
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^F:\PROJECT\FPGA\CPU_LIET2_138K\C\DEMO0\BUILD-CMAKE\CMAKEFILES\8420592D3BD8BBFE3FF6B448877E88F9\APP.RULE
+setlocal
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^F:\PROJECT\FPGA\CPU_LIET2_138K\C\DEMO0\CMAKELISTS.TXT
+setlocal
+F:\path\cmake\bin\cmake.exe -SF:/project/FPGA/CPU_Liet2_138K/C/Demo0 -BF:/project/FPGA/CPU_Liet2_138K/C/Demo0/build-cmake --check-stamp-file F:/project/FPGA/CPU_Liet2_138K/C/Demo0/build-cmake/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

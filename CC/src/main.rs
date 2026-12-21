@@ -6,6 +6,7 @@
 //   ccliet hello.c -S              只生成汇编，不调用 customasm
 //   ccliet hello.c -I include      追加头文件搜索目录
 //   ccliet hello.c --isa ASM/text.isa  指定 ISA 定义文件
+//   ccliet hello.c --runtime lietlib/Src/liet_core.asm  追加 runtime 汇编
 //
 // 默认行为：输出到源文件同目录的 build/ 子目录，并自动调用 customasm
 // 生成 .bin，同时把烧录脚本 sd_flash.py 拷贝到 build/ 目录。
@@ -40,6 +41,7 @@ fn run() -> Result<(), String> {
     let mut want_bin = true; // 默认生成 bin（自动调用 customasm）
     let mut isa: Option<String> = None;
     let mut include_dirs: Vec<PathBuf> = Vec::new();
+    let mut runtime_files: Vec<PathBuf> = Vec::new();
 
     let mut i = 0;
     while i < args.len() {
@@ -57,6 +59,12 @@ fn run() -> Result<(), String> {
             "--isa" => {
                 i += 1;
                 isa = Some(args.get(i).ok_or(" --isa 后缺少路径")?.clone());
+            }
+            "--runtime" | "--link" => {
+                i += 1;
+                runtime_files.push(PathBuf::from(
+                    args.get(i).ok_or(" --runtime 后缺少路径")?.clone(),
+                ));
             }
             "-I" => {
                 i += 1;
@@ -117,6 +125,7 @@ fn run() -> Result<(), String> {
     let toks = lexer::lex(&src)?;
     let prog = parser::parse(toks)?;
     let (asm, summary) = codegen::compile(&prog, &isa_text, &isa_path.display().to_string())?;
+    let asm = append_runtime(asm, &runtime_files)?;
 
     if let Some(dir) = Path::new(&out_asm).parent() {
         if !dir.as_os_str().is_empty() {
@@ -156,6 +165,7 @@ fn print_usage() {
     println!("  -o <文件>     指定输出 .asm 路径");
     println!("  -I <目录>     追加 #include 头文件搜索目录（可多次）");
     println!("  --isa <路径>  指定 ISA 定义（默认 text.isa）");
+    println!("  --runtime <文件> 追加 runtime 汇编到产物末尾（可多次）");
     println!("  -S            只生成汇编，不调用 customasm（默认会生成 bin）");
     println!("默认输出到 <源文件目录>/build/ 下的 .asm/.bin，并拷贝 sd_flash.py");
 }
@@ -193,6 +203,17 @@ fn find_up_file(start: &Path, name: &str) -> Option<PathBuf> {
             return None;
         }
     }
+}
+
+fn append_runtime(mut asm: String, files: &[PathBuf]) -> Result<String, String> {
+    for f in files {
+        let text = fs::read_to_string(f)
+            .map_err(|e| format!("读取 runtime 汇编 {} 失败: {}", f.display(), e))?;
+        asm.push_str(&format!("\n; ---- runtime: {} ----\n", f.display()));
+        asm.push_str(text.trim_end());
+        asm.push('\n');
+    }
+    Ok(asm)
 }
 
 fn replace_ext(path: &str, ext: &str) -> String {

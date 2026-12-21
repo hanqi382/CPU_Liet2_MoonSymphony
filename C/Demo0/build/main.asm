@@ -70,10 +70,10 @@ out [{a:u16}]=>0b00010010@0b00000000@a
 outdio {a:u4}=>0b00001010@0b000000000000@a@0b00000000
 outdio [{a:u16}]=>0b00011010@0b00000000@a
 
-uart_puct {a:u4}=>0b00001000@0b000000000000@a@0b00000000
-uart_puct [{a:u16}]=>0b00011000@0b00000000@a
+sys_uart_tx {a:u4}=>0b00001000@0b000000000000@a@0b00000000
+sys_uart_tx [{a:u16}]=>0b00011000@0b00000000@a
 
-uart_put {a:u4}=>0b00001001@a@0b00000000000000000000
+sys_uart_rx {a:u4}=>0b00001001@a@0b00000000000000000000
 
 ; 定时器读出：索引 = 寄存器选择<<5 | 通道号（00 计数器，01 周期，10 占空比，11 中断配置）
 ; 例：tmr_rd r1, [0x05]  → 读通道 5 的当前计数器
@@ -231,161 +231,378 @@ cpumode {a:u4},{r:u4}=>0b10000000@a@r@0b0000@0b0000@0b00000000
 
 _start:
     mov sp, 0x400
-    mov r2, 0x300
-    store_32 zr, zr, r2
     call [main]
 _halt:
     IF_JMP [_halt]
 
-; ---- 函数 main ----
-main:
+; ---- 函数 L2_ParportInitCache ----
+L2_ParportInitCache:
     push r13
     add r13, sp, [0]
-    sub sp, sp, [1]
-    mov r1, 0x0
-    sub r2, r13, [1]
-    store_32 zr, r1, r2
     mov r1, 0x0
     push r1
-    sub r2, r13, [1]
+    mov r2, 0x300
     pop r1
     store_32 zr, r1, r2
-_L2:
-    sub r2, r13, [1]
+    mov r1, 0x0
+    outdio r1
+_L1:
+    add sp, r13, [0]
+    pop r13
+    ret
+
+; ---- 函数 L2_ParportWritePin ----
+L2_ParportWritePin:
+    push r13
+    add r13, sp, [0]
+    add r2, r13, [0]
+    load_8 r1, r2
+    mov r2, 0
+    IF_EQ r1, r2, [_L3]
+    mov r2, 0x300
     load_32 r1, r2
     push r1
-    mov r1, 0xA
+    mov r1, 0x1
+    push r1
+    add r2, r13, [1]
+    load_8 r1, r2
     add r2, r1, [0]
     pop r1
-    IF_GE r1, r2, [_L4]
+    lsl r1, r1, r2
+    add r2, r1, [0]
+    pop r1
+    or r1, r1, r2
+    push r1
+    mov r2, 0x300
+    pop r1
+    store_32 zr, r1, r2
+    IF_JMP [_L4]
+_L3:
+    mov r2, 0x300
+    load_32 r1, r2
+    push r1
+    mov r1, 0x1
+    push r1
+    add r2, r13, [1]
+    load_8 r1, r2
+    add r2, r1, [0]
+    pop r1
+    lsl r1, r1, r2
+    not r1, r1
+    add r2, r1, [0]
+    pop r1
+    and r1, r1, r2
+    push r1
+    mov r2, 0x300
+    pop r1
+    store_32 zr, r1, r2
+_L4:
+    mov r2, 0x300
+    load_32 r1, r2
+    outdio r1
+_L2:
+    add sp, r13, [0]
+    pop r13
+    ret
+
+; ---- 函数 L2_ParportToggle ----
+L2_ParportToggle:
+    push r13
+    add r13, sp, [0]
+    mov r2, 0x300
+    load_32 r1, r2
+    push r1
+    mov r1, 0x1
+    push r1
+    add r2, r13, [0]
+    load_8 r1, r2
+    add r2, r1, [0]
+    pop r1
+    lsl r1, r1, r2
+    add r2, r1, [0]
+    pop r1
+    xor r1, r1, r2
+    push r1
+    mov r2, 0x300
+    pop r1
+    store_32 zr, r1, r2
+    mov r2, 0x300
+    load_32 r1, r2
+    outdio r1
+_L5:
+    add sp, r13, [0]
+    pop r13
+    ret
+
+; ---- 函数 myadd_add ----
+myadd_add:
+    push r13
+    add r13, sp, [0]
+    add r2, r13, [1]
+    load_32 r1, r2
+    push r1
+    add r2, r13, [0]
+    load_32 r1, r2
+    add r2, r1, [0]
+    pop r1
+    add r1, r1, r2
+    IF_JMP [_L6]
+_L6:
+    add sp, r13, [0]
+    pop r13
+    ret
+
+; ---- 函数 myadd_sum ----
+myadd_sum:
+    push r13
+    add r13, sp, [0]
+    sub sp, sp, [2]
+    mov r1, 0x0
+    sub r2, r13, [1]
+    store_32 zr, r1, r2
+    mov r1, 0x0
+    sub r2, r13, [2]
+    store_32 zr, r1, r2
+    mov r1, 0x1
+    push r1
+    sub r2, r13, [2]
+    pop r1
+    store_32 zr, r1, r2
+_L8:
+    sub r2, r13, [2]
+    load_32 r1, r2
+    push r1
+    add r2, r13, [0]
+    load_32 r1, r2
+    add r2, r1, [0]
+    pop r1
+    IF_GT r1, r2, [_L10]
     sub r2, r13, [1]
     load_32 r1, r2
-    call [_rt_putdec]
-    mov r1, 0xA
-    call [_rt_putchar]
-_L3:
+    push r1
+    sub r2, r13, [2]
+    load_32 r1, r2
+    add r2, r1, [0]
+    pop r1
+    add r1, r1, r2
+    push r1
     sub r2, r13, [1]
+    pop r1
+    store_32 zr, r1, r2
+_L9:
+    sub r2, r13, [2]
     push r2
     load_32 r1, r2
     add r1, r1, [1]
     pop r2
     store_32 zr, r1, r2
     sub r1, r1, [1]
-    IF_JMP [_L2]
-_L4:
-    mov r1, 0x48
-    call [_rt_putchar]
-    mov r1, 0x65
-    call [_rt_putchar]
-    mov r1, 0x6C
-    call [_rt_putchar]
-    mov r1, 0x6C
-    call [_rt_putchar]
-    mov r1, 0x6F
-    call [_rt_putchar]
-    mov r1, 0x20
-    call [_rt_putchar]
-    mov r1, 0x57
-    call [_rt_putchar]
-    mov r1, 0x6F
-    call [_rt_putchar]
-    mov r1, 0x72
-    call [_rt_putchar]
-    mov r1, 0x6C
-    call [_rt_putchar]
-    mov r1, 0x64
-    call [_rt_putchar]
-    mov r1, 0x20
-    call [_rt_putchar]
-    mov r1, 0x46
-    call [_rt_putchar]
-    mov r1, 0x50
-    call [_rt_putchar]
-    mov r1, 0x47
-    call [_rt_putchar]
-    mov r1, 0x41
-    call [_rt_putchar]
-    mov r1, 0x73
-    call [_rt_putchar]
-    mov r1, 0x31
-    call [_rt_putchar]
-    mov r1, 0x32
-    call [_rt_putchar]
-    mov r1, 0x33
-    call [_rt_putchar]
-    mov r1, 0x21
-    call [_rt_putchar]
-    mov r1, 0xA
-    call [_rt_putchar]
-    mov r1, 0x0
-    IF_JMP [_L1]
-_L1:
+    IF_JMP [_L8]
+_L10:
+    sub r2, r13, [1]
+    load_32 r1, r2
+    IF_JMP [_L7]
+_L7:
     add sp, r13, [0]
     pop r13
     ret
 
-; ---- 运行时: 除法 r1 = r1 / r2, r2 = 余数（破坏 r3-r6）----
-_rt_div:
+; ---- 函数 L2_GpioInit ----
+L2_GpioInit:
+    push r13
+    add r13, sp, [0]
+_L11:
+    add sp, r13, [0]
+    pop r13
+    ret
+
+; ---- 函数 L2_GpioSetDir ----
+L2_GpioSetDir:
+    push r13
+    add r13, sp, [0]
+    add r2, r13, [1]
+    load_8 r1, r2
+    add r2, r13, [0]
+    load_32 r1, r2
+_L12:
+    add sp, r13, [0]
+    pop r13
+    ret
+
+; ---- 函数 L2_GpioWritePin ----
+L2_GpioWritePin:
+    push r13
+    add r13, sp, [0]
+    add r2, r13, [1]
+    load_8 r1, r2
+    add r2, r13, [0]
+    load_8 r1, r2
+_L13:
+    add sp, r13, [0]
+    pop r13
+    ret
+
+; ---- 函数 L2_GpioReadPin ----
+L2_GpioReadPin:
+    push r13
+    add r13, sp, [0]
+    add r2, r13, [0]
+    load_8 r1, r2
+    mov r1, 0x0
+    IF_JMP [_L14]
+_L14:
+    add sp, r13, [0]
+    pop r13
+    ret
+
+; ---- 函数 main ----
+main:
+    push r13
+    add r13, sp, [0]
+_L16:
+    mov r1, 0x1
+    mov r2, 0
+    IF_EQ r1, r2, [_L17]
+    mov r1, 0x1F4
     mov r3, 0
-    mov r4, 0
-    mov r5, 32
-_rt_div_loop:
-    lsr r6, r1, [31]
-    lsl r3, r3, [1]
-    or r3, r3, r6
-    lsl r1, r1, [1]
-    lsl r4, r4, [1]
-    IF_LT r3, r2, [_rt_div_skip]
-    sub r3, r3, r2
-    add r4, r4, [1]
-_rt_div_skip:
-    sub r5, r5, [1]
-    mov r6, 0
-    IF_NE r5, r6, [_rt_div_loop]
-    add r1, r4, [0]
-    add r2, r3, [0]
-    ret
-
-; ---- 运行时: 标准输出（printf/puts/putchar 映射到 HDMI）----
-_rt_putchar:
-    mov r2, 0x300
-    load_32 r3, r2
-    hdmi_str r3, r1
-    add r3, r3, [1]
-    store_32 zr, r3, r2
-    ret
-_rt_putdec:
-    mov r7, r1
-    mov r8, 0
-    IF_GE r7, r8, [_rt_putdec_pos]
-    mov r1, 0x2D
-    call [_rt_putchar]
-    sub r7, zr, r7
-_rt_putdec_pos:
-    mov r8, 0
-    IF_NE r7, r8, [_rt_putdec_nz]
-    mov r1, 0x30
-    call [_rt_putchar]
-    ret
-_rt_putdec_nz:
-    mov r9, 0
-_rt_putdec_push:
-    mov r1, r7
-    mov r2, 10
-    call [_rt_div]
+    IF_EQ r1, r3, [_L19]
+_L18:
+    sub r1, r1, [1]
+    IF_NE r1, r3, [_L18]
+_L19:
+    mov r1, 0x0
     sub sp, sp, [1]
-    store_32 zr, r2, sp
-    add r9, r9, [1]
-    mov r7, r1
-    mov r8, 0
-    IF_NE r7, r8, [_rt_putdec_push]
-_rt_putdec_pop:
-    load_32 r1, sp
-    add sp, sp, [1]
-    add r1, r1, [0x30]
-    call [_rt_putchar]
-    sub r9, r9, [1]
-    mov r8, 0
-    IF_NE r9, r8, [_rt_putdec_pop]
+    store_32 zr, r1, sp
+    mov r1, 0x1
+    sub sp, sp, [1]
+    store_32 zr, r1, sp
+    call [L2_ParportWritePin]
+    add sp, sp, [2]
+    mov r1, 0x1F4
+    mov r3, 0
+    IF_EQ r1, r3, [_L21]
+_L20:
+    sub r1, r1, [1]
+    IF_NE r1, r3, [_L20]
+_L21:
+    mov r1, 0x7
+    sub sp, sp, [1]
+    store_32 zr, r1, sp
+    mov r1, 0x0
+    sub sp, sp, [1]
+    store_32 zr, r1, sp
+    call [L2_ParportWritePin]
+    add sp, sp, [2]
+    IF_JMP [_L16]
+_L17:
+    mov r1, 0x0
+    IF_JMP [_L15]
+_L15:
+    add sp, r13, [0]
+    pop r13
     ret
 
+; ---- 初始化数据段（随镜像装入 DPB）----
+#addr 0xC00
+    #d32 0x00000000
+
+
+; ---- runtime: F:/project/FPGA/CPU_Liet2_138K/C/Demo0/lietlib/Src/liet_core.asm ----
+; ============================================================================
+;  lietlib -- Runtime assembly functions
+;
+;  Append this file to the end of ccliet-generated main.asm before customasm.
+;
+;  Calling convention (matches ccliet codegen.rs):
+;    C calls L2_Func(a, b):
+;      push b; push a; call [L2_Func]; add sp, sp, [2]
+;    Inside function:  sub r2, r13, [idx] to read params (idx starts at 1)
+;    Return value in r1
+; ============================================================================
+
+; 说明: liet_parport 的「单个 IO」操作已改为 C 实现，见 lietlib/Src/liet_parport.c。
+;       原汇编用固定地址 _L2_DIO_CACHE=0x300 做缓存，会与 C 全局数据区冲突，故移除；
+;       现缓存由 C 的 static 变量维护（ccliet 自动分配地址，从 0x300 起）。
+
+
+; ============================================================================
+;  liet_uart
+; ============================================================================
+
+; void L2_UartWriteString(const char *s);
+_L2_UartWriteString:
+    push r13
+    add r13, sp, [0]
+    sub sp, sp, [1]
+
+    sub r2, r13, [1]
+    load_32 r1, r2             ; r1 = *s
+    mov r2, zr                 ; r2 = offset
+
+_2UARTStr_Loop:
+    push r1
+    push r2
+    add r2, r2, r1             ; r2 = &s[offset]
+    load_8 r1, r2
+    pop r2
+    pop r1
+    IF_EQ r1, zr, [_2UARTStr_End]
+    sys_uart_tx r1
+    add r2, r2, [1]
+    IF_JMP [_2UARTStr_Loop]
+
+_2UARTStr_End:
+    add sp, r13, [0]
+    pop r13
+    ret
+
+
+; ============================================================================
+;  liet_mem
+; ============================================================================
+
+; void L2_MemWrite32(uint32_t addr, uint32_t val);
+_L2_MemWrite32:
+    push r13
+    add r13, sp, [0]
+    sub sp, sp, [1]
+
+    sub r2, r13, [1]
+    load_32 r1, r2             ; r1 = addr
+    sub r2, r13, [2]
+    load_32 r2, r2             ; r2 = val
+    store_32 zr, r2, r1
+
+    add sp, r13, [0]
+    pop r13
+    ret
+
+; uint32_t L2_MemRead32(uint32_t addr);
+_L2_MemRead32:
+    push r13
+    add r13, sp, [0]
+    sub sp, sp, [1]
+
+    sub r2, r13, [1]
+    load_32 r1, r2             ; r1 = addr
+    load_32 r1, r1
+
+    add sp, r13, [0]
+    pop r13
+    ret
+
+
+; ============================================================================
+;  liet_core
+; ============================================================================
+
+; void L2_DelayRaw(uint32_t ticks);
+;   Soft loop, approximately ticks CPU cycles
+_L2_DelayRaw:
+    mov r2, zr
+    IF_EQ r1, r2, [_2Delay_End]
+_2Delay_Loop:
+    sub r1, r1, [1]
+    IF_NE r1, r2, [_2Delay_Loop]
+_2Delay_End:
+    ret

@@ -1,0 +1,10 @@
+^F:\PROJECT\FPGA\CPU_LIET2_138K\C\DEMO0\BUILD-CMAKE\CMAKEFILES\8420592D3BD8BBFE3FF6B448877E88F9\GENERATE.STAMP.RULE
+setlocal
+F:\path\cmake\bin\cmake.exe -SF:/project/FPGA/CPU_Liet2_138K/C/Demo0 -BF:/project/FPGA/CPU_Liet2_138K/C/Demo0/build-cmake --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file F:/project/FPGA/CPU_Liet2_138K/C/Demo0/build-cmake/cpu_liet2.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

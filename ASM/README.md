@@ -26,7 +26,7 @@
 
 | Mode | 类别 | 助记符 |
 | ---- | ---- | ------ |
-| `000` IO | 输入输出 | `nop` `in` `keyboard` `time_0` `time_1` `counter` `out` `outdio` `uart_puct` `uart_put` `tmr_rd` `hdmi_str` `screen` |
+| `000` IO | 输入输出 | `nop` `in` `keyboard` `time_0` `time_1` `counter` `out` `outdio` `sys_uart_tx` `sys_uart_rx` `tmr_rd` `hdmi_str` `screen` |
 | `001` ALU | 算术逻辑 | `nand` `or` `and` `nor` `add` `sub` `xor` `lsl` `lsr` `asr` `cmp` `mov` `neg` `not` |
 | `010` JUMP | 跳转/分支 | `jmp` `je` `jne` `jb` `jae` `jbe` `ja` `jl` `jge` `jle` `jg`（含 `IF_*` 变体） |
 | `011` RAM | 内存/栈 | `load_8/16/32` `pload` `store_8/16/32` `pstore` `pop` `push` `call` `ret` |
