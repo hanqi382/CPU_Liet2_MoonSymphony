@@ -167,7 +167,9 @@ cpumode CFG_TMR0_ISR,{ch:u3},[{v:u16}]=>0b10010000@0b1100@0b0@ch@v
 cpumode CFG_TMR1_ISR,{ch:u3},[{v:u16}]=>0b10010000@0b1101@0b0@ch@v
 cpumode CFG_TMR2_ISR,{ch:u3},[{v:u16}]=>0b10010000@0b1110@0b0@ch@v
 cpumode CFG_TMR3_ISR,{ch:u3},[{v:u16}]=>0b10010000@0b1111@0b0@ch@v
+; ISR 向量配置：中断号放 [19:16]，入口字地址放 [15:0]，一条指令完成。
 cpumode CFG_ISR,{id:u4},[{vec:u16}]=>0b10010000@0b0010@id@vec
+; 寄存器形式：bit28=0，Data 取寄存器值，Data[31:27]=中断号，Data[25:0]=入口地址。
 cpumode CFG_ISR,{r:u4}=>0b10000000@0b0011@r@0b0000@0b0000@0b00000000
 CONDIMM_SET=>0b10010000@0b0000@0b0000@0b0000000000000010
 CONDIMM_RESET=>0b10010000@0b0000@0b0000@0b0000000000000000
@@ -242,9 +244,8 @@ sum5:
     add r2, r1, [0]
     pop r1
     add r1, r1, r2
-    add sp, r13, [0]
-    pop r13
-    ret
+    IF_JMP [_L1]
+_L1:
     add sp, r13, [0]
     pop r13
     ret
@@ -260,9 +261,8 @@ twice:
     add r2, r1, [0]
     pop r1
     call [_rt_mul]
-    add sp, r13, [0]
-    pop r13
-    ret
+    IF_JMP [_L2]
+_L2:
     add sp, r13, [0]
     pop r13
     ret
@@ -499,14 +499,14 @@ main:
     sub r2, r13, [1]
     pop r1
     store_32 zr, r1, r2
-_L1:
+_L4:
     sub r2, r13, [1]
     load_32 r1, r2
     push r1
     mov r1, 0x3
     add r2, r1, [0]
     pop r1
-    IF_GE r1, r2, [_L3]
+    IF_GE r1, r2, [_L6]
     sub r2, r13, [2]
     load_32 r1, r2
     push r1
@@ -519,7 +519,7 @@ _L1:
     sub r2, r13, [2]
     pop r1
     store_32 zr, r1, r2
-_L2:
+_L5:
     sub r2, r13, [1]
     push r2
     load_32 r1, r2
@@ -527,8 +527,8 @@ _L2:
     pop r2
     store_32 zr, r1, r2
     sub r1, r1, [1]
-    IF_JMP [_L1]
-_L3:
+    IF_JMP [_L4]
+_L6:
 nop
 nop
     sub r2, r13, [2]
@@ -536,9 +536,8 @@ nop
     outdio r1
     sub r2, r13, [2]
     load_32 r1, r2
-    add sp, r13, [0]
-    pop r13
-    ret
+    IF_JMP [_L3]
+_L3:
     add sp, r13, [0]
     pop r13
     ret

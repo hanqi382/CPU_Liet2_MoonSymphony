@@ -167,7 +167,9 @@ cpumode CFG_TMR0_ISR,{ch:u3},[{v:u16}]=>0b10010000@0b1100@0b0@ch@v
 cpumode CFG_TMR1_ISR,{ch:u3},[{v:u16}]=>0b10010000@0b1101@0b0@ch@v
 cpumode CFG_TMR2_ISR,{ch:u3},[{v:u16}]=>0b10010000@0b1110@0b0@ch@v
 cpumode CFG_TMR3_ISR,{ch:u3},[{v:u16}]=>0b10010000@0b1111@0b0@ch@v
+; ISR 向量配置：中断号放 [19:16]，入口字地址放 [15:0]，一条指令完成。
 cpumode CFG_ISR,{id:u4},[{vec:u16}]=>0b10010000@0b0010@id@vec
+; 寄存器形式：bit28=0，Data 取寄存器值，Data[31:27]=中断号，Data[25:0]=入口地址。
 cpumode CFG_ISR,{r:u4}=>0b10000000@0b0011@r@0b0000@0b0000@0b00000000
 CONDIMM_SET=>0b10010000@0b0000@0b0000@0b0000000000000010
 CONDIMM_RESET=>0b10010000@0b0000@0b0000@0b0000000000000000
@@ -220,7 +222,7 @@ puts_at:
     mov r1, 0x0
     sub r2, r13, [1]
     store_32 zr, r1, r2
-_L1:
+_L2:
     add r2, r13, [0]
     load_32 r1, r2
     add r2, r1, [0]
@@ -234,7 +236,7 @@ _L1:
     mov r1, 0x0
     add r2, r1, [0]
     pop r1
-    IF_EQ r1, r2, [_L2]
+    IF_EQ r1, r2, [_L3]
     add r2, r13, [1]
     load_32 r1, r2
     push r1
@@ -266,8 +268,9 @@ _L1:
     sub r2, r13, [1]
     pop r1
     store_32 zr, r1, r2
-    IF_JMP [_L1]
-_L2:
+    IF_JMP [_L2]
+_L3:
+_L1:
     add sp, r13, [0]
     pop r13
     ret
@@ -280,10 +283,10 @@ main:
     mov r2, 0
     mov r3, 0x20
     mov r4, 0x100
-_L3:
+_L5:
     hdmi_str r2, r3
     add r2, r2, [1]
-    IF_LT r2, r4, [_L3]
+    IF_LT r2, r4, [_L5]
     mov r1, 0x0
     sub sp, sp, [1]
     store_32 zr, r1, sp
@@ -301,10 +304,10 @@ _L3:
     store_32 zr, r1, sp
     call [puts_at]
     add sp, sp, [2]
-_L4:
+_L6:
     mov r1, 0x1
     mov r2, 0
-    IF_EQ r1, r2, [_L5]
+    IF_EQ r1, r2, [_L7]
     mov r2, 0x301
     load_32 r1, r2
     outdio r1
@@ -330,26 +333,26 @@ _L4:
     mov r1, 0x0
     add r2, r1, [0]
     pop r1
-    IF_NE r1, r2, [_L7]
+    IF_NE r1, r2, [_L9]
     mov r1, 0x1
     push r1
     mov r2, 0x301
     pop r1
     store_32 zr, r1, r2
-_L7:
+_L9:
     mov r1, 0x0
     push r1
     sub r2, r13, [1]
     pop r1
     store_32 zr, r1, r2
-_L8:
+_L10:
     sub r2, r13, [1]
     load_32 r1, r2
     push r1
     mov r1, 0xBB8
     add r2, r1, [0]
     pop r1
-    IF_GE r1, r2, [_L9]
+    IF_GE r1, r2, [_L11]
     sub r2, r13, [1]
     load_32 r1, r2
     push r1
@@ -361,14 +364,13 @@ _L8:
     sub r2, r13, [1]
     pop r1
     store_32 zr, r1, r2
-    IF_JMP [_L8]
-_L9:
-    IF_JMP [_L4]
-_L5:
+    IF_JMP [_L10]
+_L11:
+    IF_JMP [_L6]
+_L7:
     mov r1, 0x0
-    add sp, r13, [0]
-    pop r13
-    ret
+    IF_JMP [_L4]
+_L4:
     add sp, r13, [0]
     pop r13
     ret

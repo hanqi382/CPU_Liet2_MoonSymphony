@@ -5,7 +5,7 @@
 //   cfg[26:25] = 寄存器（00=周期，01=占空比，10=中断设置）
 //   cfg[15:0]  = 值
 //     周期/占空比：LSE 32.768kHz 节拍数，周期写 0 停止该通道
-//     中断设置  ：cfg[15]=中断使能，cfg[4:0]=该通道上报的中断号
+//     中断设置  ：cfg[15]=中断使能，cfg[7:0]=该通道上报的中断号（0~255）
 // 每周期结束产生一次中断节拍；挂起位在使能时置位，响应后由 ack 清除。
 module timer(
     input lse_clk,              // LSE 时基，由 LSE.v 从 sys_clk 分频得到
@@ -16,7 +16,7 @@ module timer(
     input ack,                  // 中断响应，清除当前通道挂起
     output [31:0] pwm,          // 32 路波形，后续可映射到 GPIO
     output reg irq,             // 中断请求（电平，保持到 ack）
-    output reg [4:0] irq_id,    // 当前请求的通道号
+    output reg [7:0] irq_id,    // 当前请求通道上报的中断号
 
     // 读出接口（由 IO 指令 tmr_rd 访问）
     input [4:0]  rd_ch,         // 读通道号
@@ -30,7 +30,7 @@ module timer(
     reg [15:0] per [0:CH-1];
     reg [15:0] dty [0:CH-1];
     reg        isr_en [0:CH-1];  // 该通道中断使能
-    reg [4:0]  isr_id [0:CH-1];  // 该通道上报的中断号
+    reg [7:0]  isr_id [0:CH-1];  // 该通道上报的中断号
     integer k;
     always @(posedge clk or posedge rst) begin
         if (rst) begin
@@ -38,7 +38,7 @@ module timer(
                 per[k]    <= 16'd0;
                 dty[k]    <= 16'd0;
                 isr_en[k] <= 1'b0;
-                isr_id[k] <= 5'd0;
+                isr_id[k] <= 8'd0;
             end
         end else if (wr) begin
             case (cfg[26:25])
@@ -46,7 +46,7 @@ module timer(
                 2'b01: dty[cfg[31:27]] <= cfg[15:0];
                 2'b10: begin
                     isr_en[cfg[31:27]] <= cfg[15];
-                    isr_id[cfg[31:27]] <= cfg[4:0];
+                    isr_id[cfg[31:27]] <= cfg[7:0];
                 end
                 default: ;
             endcase
@@ -138,7 +138,7 @@ module timer(
 
     always @(*) begin
         ch_sel = 5'd0;
-        irq_id = 5'd0;
+        irq_id = 8'd0;
         irq    = 1'b0;
         for (p = CH - 1; p >= 0; p = p - 1) begin
             if (pend[p] && isr_en[p]) begin
@@ -154,6 +154,6 @@ module timer(
     assign rd_data = (rd_sel == 2'b00) ? cnt[rd_ch] :
                      (rd_sel == 2'b01) ? per[rd_ch] :
                      (rd_sel == 2'b10) ? dty[rd_ch] :
-                                         {8'b0, isr_en[rd_ch], 2'b0, isr_id[rd_ch]};
+                                         {isr_en[rd_ch], 7'b0, isr_id[rd_ch]};
 
 endmodule

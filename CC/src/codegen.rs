@@ -55,6 +55,12 @@ pub struct Gen {
     cont: Vec<String>,
     need_mul: bool,
     need_div: bool,
+    need_stdio: bool,
+    need_putstr: bool,
+    need_putdec: bool,
+    need_puthex: bool,
+    stdout_cursor: usize,
+    func_epilogue_label: Option<String>,
 }
 
 pub fn compile(prog: &Program, isa_text: &str, isa_name: &str) -> Result<(String, String), String> {
@@ -75,6 +81,12 @@ pub fn compile(prog: &Program, isa_text: &str, isa_name: &str) -> Result<(String
         cont: Vec::new(),
         need_mul: false,
         need_div: false,
+        need_stdio: false,
+        need_putstr: false,
+        need_putdec: false,
+        need_puthex: false,
+        stdout_cursor: 0,
+        func_epilogue_label: None,
     };
 
     for f in &prog.funcs {
@@ -107,6 +119,14 @@ pub fn compile(prog: &Program, isa_text: &str, isa_name: &str) -> Result<(String
         }
     }
 
+    // 标准库输出（printf/puts/putchar）需要一个隐藏的全局"光标"变量，记录
+    // 下一个字符要写入的 HDMI 屏幕地址。
+    if program_uses_stdio(prog) {
+        g.need_stdio = true;
+        g.stdout_cursor = g.data_next;
+        g.data_next += 1;
+    }
+
     g.raw("; ============================================================");
     g.raw("; 由 ccliet 生成（Rust 前端 -> customasm 后端）");
     g.raw("; 内存布局: 代码 0x000-0x2FF | 全局数据 0x300- | 软件栈 0x3FF 向下");
@@ -118,6 +138,13 @@ pub fn compile(prog: &Program, isa_text: &str, isa_name: &str) -> Result<(String
     g.raw("; ---- ISA 定义结束 ----");
     g.raw("");
     g.emit("cpumode CFG_CPU, [CPU_COND_DIRECT | CPU_JUMP_BYTE]".into());
+    // 启动填充：sd_boot 释放 CPU 后最前面几条指令的取指/写回不稳定
+    // （实测 call 落在 word 2~4 时不跳，后移到 word 8 之后正常）。
+    // 这里垫 8 条 "mov zr, 0"：只写恒零寄存器，不改变任何程序语义，
+    // 也不占用任何通用寄存器，纯属把后续代码推过不稳定窗口。
+    for i in 0..8u32 {
+        g.emit(format!("mov zr, 0x{:X}", i));
+    }
     g.raw("");
     g.label("_start");
     g.emit(format!("mov sp, 0x{:X}", STACK_TOP));
@@ -131,6 +158,10 @@ pub fn compile(prog: &Program, isa_text: &str, isa_name: &str) -> Result<(String
             }
             g.gen_global_init(&info, init, &v.name)?;
         }
+    }
+    if g.need_stdio {
+        g.load_imm("r2", g.stdout_cursor as u32);
+        g.emit("store_32 zr, zr, r2".into());
     }
     g.emit("call [main]".into());
     g.label("_halt");
@@ -146,6 +177,9 @@ pub fn compile(prog: &Program, isa_text: &str, isa_name: &str) -> Result<(String
     }
     if g.need_div {
         g.emit_rt_div();
+    }
+    if g.need_stdio {
+        g.emit_rt_stdio();
     }
 
     // 数据镜像：字符串/常量全局初始化随 SD 镜像一起装入 DPB，无需运行时代码
@@ -520,6 +554,8 @@ impl Gen {
             };
             self.scopes[0].insert(name.clone(), info);
         }
+        let epilogue_label = self.new_label();
+        self.func_epilogue_label = Some(epilogue_label.clone());
         self.raw(&format!("; ---- 函数 {} ----", f.name));
         self.label(&f.name);
         self.emit("push r13".into());
@@ -528,7 +564,9 @@ impl Gen {
             self.emit(format!("sub sp, sp, [{}]", total));
         }
         self.gen_stmt(&f.body)?;
+        self.label(&epilogue_label);
         self.emit_epilogue();
+        self.func_epilogue_label = None;
         self.raw("");
         Ok(())
     }
@@ -633,7 +671,8 @@ impl Gen {
                     Some(e) => self.eval(e)?,
                     None => self.emit("mov r1, 0".into()),
                 }
-                self.emit_epilogue();
+                let label = self.func_epilogue_label.clone().ok_or("return 不在函数内")?;
+                self.emit(format!("IF_JMP [{}]", label));
             }
             Stmt::Break => match self.brk.last() {
                 Some(l) => {
@@ -1022,6 +1061,22 @@ impl Gen {
                 self.mv("r2", "r1");
                 self.emit("load_32 r1, r2".into());
             }
+            "printf" => {
+                self.intrinsic_printf(args)?;
+            }
+            "puts" => {
+                check_args(name, args, 1)?;
+                self.eval(&args[0])?;
+                self.need_putstr = true;
+                self.emit("call [_rt_putstr]".into());
+                self.emit("mov r1, 0xA".into());
+                self.emit("call [_rt_putchar]".into());
+            }
+            "putchar" => {
+                check_args(name, args, 1)?;
+                self.eval(&args[0])?;
+                self.emit("call [_rt_putchar]".into());
+            }
             _ => {
                 if name.starts_with("__") {
                     return Err(format!("未知的内建函数: {}", name));
@@ -1075,6 +1130,182 @@ impl Gen {
         self.mv("r1", "r4");
         self.mv("r2", "r3");
         self.emit("ret".into());
+        self.raw("");
+    }
+
+    // ---------- 标准库：printf/puts/putchar 输出到 HDMI ----------
+    // printf 编译期内建：格式字符串必须是字面量，按格式符逐个展开。
+    fn intrinsic_printf(&mut self, args: &[Expr]) -> Result<(), String> {
+        if args.is_empty() {
+            return Err("printf 需要格式字符串".into());
+        }
+        let fmt = match &args[0] {
+            Expr::Str(bytes) => bytes.clone(),
+            _ => return Err("printf 的格式字符串必须是字符串字面量".into()),
+        };
+        let mut ai = 1usize; // 下一个待消费的变参下标
+        let mut i = 0usize;
+        while i < fmt.len() {
+            let b = fmt[i];
+            if b != b'%' {
+                self.emit_char(b);
+                i += 1;
+                continue;
+            }
+            i += 1;
+            if i >= fmt.len() {
+                return Err("printf 格式串以 % 结尾".into());
+            }
+            let spec = fmt[i];
+            i += 1;
+            match spec {
+                b'%' => self.emit_char(b'%'),
+                b'c' => {
+                    let a = args.get(ai).ok_or_else(|| "printf 参数不足".to_string())?;
+                    ai += 1;
+                    self.eval(a)?;
+                    self.emit("call [_rt_putchar]".into());
+                }
+                b'd' | b'i' => {
+                    let a = args.get(ai).ok_or_else(|| "printf 参数不足".to_string())?;
+                    ai += 1;
+                    self.eval(a)?;
+                    self.need_putdec = true;
+                    self.need_div = true;
+                    self.emit("call [_rt_putdec]".into());
+                }
+                b'x' | b'X' => {
+                    let a = args.get(ai).ok_or_else(|| "printf 参数不足".to_string())?;
+                    ai += 1;
+                    self.eval(a)?;
+                    self.need_puthex = true;
+                    self.emit("call [_rt_puthex]".into());
+                }
+                b's' => {
+                    let a = args.get(ai).ok_or_else(|| "printf 参数不足".to_string())?;
+                    ai += 1;
+                    self.eval(a)?;
+                    self.need_putstr = true;
+                    self.emit("call [_rt_putstr]".into());
+                }
+                _ => return Err(format!("printf 不支持的格式符: %{}", spec as char)),
+            }
+        }
+        if ai != args.len() {
+            return Err(format!(
+                "printf 参数个数不匹配: 格式串需要 {} 个，实际 {} 个",
+                ai - 1,
+                args.len() - 1
+            ));
+        }
+        Ok(())
+    }
+
+    // 输出单个字符字面量到 HDMI
+    fn emit_char(&mut self, b: u8) {
+        self.emit(format!("mov r1, 0x{:X}", b));
+        self.emit("call [_rt_putchar]".into());
+    }
+
+    // 生成标准输出运行时：_rt_putchar/_rt_putstr/_rt_putdec/_rt_puthex。
+    // 约定：入口 r1 为参数；_rt_putchar 保留 r1，破坏 r2/r3；其余函数破坏 r1-r9。
+    fn emit_rt_stdio(&mut self) {
+        let cur = self.stdout_cursor as u32;
+        self.raw("; ---- 运行时: 标准输出（printf/puts/putchar 映射到 HDMI）----");
+
+        // _rt_putchar：把 r1 中的字符写到光标处并推进光标
+        self.label("_rt_putchar");
+        self.load_imm("r2", cur);
+        self.emit("load_32 r3, r2".into());
+        self.emit("hdmi_str r3, r1".into());
+        self.emit("add r3, r3, [1]".into());
+        self.emit("store_32 zr, r3, r2".into());
+        self.emit("ret".into());
+
+        if self.need_putstr {
+            // _rt_putstr：输出 NUL 结尾字符串
+            self.label("_rt_putstr");
+            self.emit("mov r4, r1".into());
+            self.label("_rt_putstr_loop");
+            self.emit("load_8 r1, r4".into());
+            self.emit("mov r2, 0".into());
+            self.emit("IF_EQ r1, r2, [_rt_putstr_end]".into());
+            self.emit("call [_rt_putchar]".into());
+            self.emit("add r4, r4, [1]".into());
+            self.emit("IF_JMP [_rt_putstr_loop]".into());
+            self.label("_rt_putstr_end");
+            self.emit("ret".into());
+        }
+
+        if self.need_putdec {
+            // _rt_putdec：有符号十进制（依赖 _rt_div，用软件栈暂存各位）
+            self.label("_rt_putdec");
+            self.emit("mov r7, r1".into());
+            self.emit("mov r8, 0".into());
+            self.emit("IF_GE r7, r8, [_rt_putdec_pos]".into());
+            self.emit("mov r1, 0x2D".into());
+            self.emit("call [_rt_putchar]".into());
+            self.emit("sub r7, zr, r7".into());
+            self.label("_rt_putdec_pos");
+            self.emit("mov r8, 0".into());
+            self.emit("IF_NE r7, r8, [_rt_putdec_nz]".into());
+            self.emit("mov r1, 0x30".into());
+            self.emit("call [_rt_putchar]".into());
+            self.emit("ret".into());
+            self.label("_rt_putdec_nz");
+            self.emit("mov r9, 0".into());
+            self.label("_rt_putdec_push");
+            self.emit("mov r1, r7".into());
+            self.emit("mov r2, 10".into());
+            self.emit("call [_rt_div]".into());
+            self.emit("sub sp, sp, [1]".into());
+            self.emit("store_32 zr, r2, sp".into());
+            self.emit("add r9, r9, [1]".into());
+            self.emit("mov r7, r1".into());
+            self.emit("mov r8, 0".into());
+            self.emit("IF_NE r7, r8, [_rt_putdec_push]".into());
+            self.label("_rt_putdec_pop");
+            self.emit("load_32 r1, sp".into());
+            self.emit("add sp, sp, [1]".into());
+            self.emit("add r1, r1, [0x30]".into());
+            self.emit("call [_rt_putchar]".into());
+            self.emit("sub r9, r9, [1]".into());
+            self.emit("mov r8, 0".into());
+            self.emit("IF_NE r9, r8, [_rt_putdec_pop]".into());
+            self.emit("ret".into());
+        }
+
+        if self.need_puthex {
+            // _rt_puthex：无符号十六进制（小写）
+            self.label("_rt_puthex");
+            self.emit("mov r7, r1".into());
+            self.emit("mov r9, 0".into());
+            self.label("_rt_puthex_push");
+            self.emit("and r8, r7, [0xF]".into());
+            self.emit("mov r1, 10".into());
+            self.emit("IF_GE r8, r1, [_rt_puthex_alpha]".into());
+            self.emit("mov r1, r8".into());
+            self.emit("add r1, r1, [0x30]".into());
+            self.emit("IF_JMP [_rt_puthex_store]".into());
+            self.label("_rt_puthex_alpha");
+            self.emit("mov r1, r8".into());
+            self.emit("add r1, r1, [0x57]".into());
+            self.label("_rt_puthex_store");
+            self.emit("sub sp, sp, [1]".into());
+            self.emit("store_32 zr, r1, sp".into());
+            self.emit("add r9, r9, [1]".into());
+            self.emit("lsr r7, r7, [4]".into());
+            self.emit("mov r1, 0".into());
+            self.emit("IF_NE r7, r1, [_rt_puthex_push]".into());
+            self.label("_rt_puthex_pop");
+            self.emit("load_32 r1, sp".into());
+            self.emit("add sp, sp, [1]".into());
+            self.emit("call [_rt_putchar]".into());
+            self.emit("sub r9, r9, [1]".into());
+            self.emit("mov r8, 0".into());
+            self.emit("IF_NE r9, r8, [_rt_puthex_pop]".into());
+            self.emit("ret".into());
+        }
         self.raw("");
     }
 }
@@ -1137,5 +1368,70 @@ fn scan_decls(s: &Stmt, out: &mut Vec<usize>) {
             scan_decls(b, out);
         }
         _ => {}
+    }
+}
+
+// ---------- 标准输出（stdio）使用检测 ----------
+fn is_stdio_fn(name: &str) -> bool {
+    matches!(name, "printf" | "puts" | "putchar")
+}
+
+// 检测整个程序是否使用了标准输出函数，决定是否生成 stdio 运行时与光标变量
+fn program_uses_stdio(prog: &Program) -> bool {
+    for v in &prog.globals {
+        if let Some(init) = &v.init {
+            if init_uses_stdio(init) {
+                return true;
+            }
+        }
+    }
+    prog.funcs.iter().any(|f| stmt_uses_stdio(&f.body))
+}
+
+fn init_uses_stdio(init: &Init) -> bool {
+    match init {
+        Init::Expr(e) => expr_uses_stdio(e),
+        Init::List(items) => items.iter().any(expr_uses_stdio),
+        Init::Str(_) => false,
+    }
+}
+
+fn expr_uses_stdio(e: &Expr) -> bool {
+    match e {
+        Expr::Call(n, args) => is_stdio_fn(n) || args.iter().any(expr_uses_stdio),
+        Expr::Bin(_, l, r) => expr_uses_stdio(l) || expr_uses_stdio(r),
+        Expr::Assign(l, r) => expr_uses_stdio(l) || expr_uses_stdio(r),
+        Expr::Compound(_, l, r) => expr_uses_stdio(l) || expr_uses_stdio(r),
+        Expr::Un(_, x) => expr_uses_stdio(x),
+        Expr::Pre(_, x) => expr_uses_stdio(x),
+        Expr::Post(_, x) => expr_uses_stdio(x),
+        Expr::Cast(_, x) => expr_uses_stdio(x),
+        Expr::Index(b, i) => expr_uses_stdio(b) || expr_uses_stdio(i),
+        Expr::SizeofExpr(x) => expr_uses_stdio(x),
+        _ => false,
+    }
+}
+
+fn stmt_uses_stdio(s: &Stmt) -> bool {
+    match s {
+        Stmt::Block(v) => v.iter().any(stmt_uses_stdio),
+        Stmt::Decl(items) => items
+            .iter()
+            .any(|(_, _, _, init)| init.as_ref().map(init_uses_stdio).unwrap_or(false)),
+        Stmt::Expr(e) => expr_uses_stdio(e),
+        Stmt::If(c, a, b) => {
+            expr_uses_stdio(c)
+                || stmt_uses_stdio(a)
+                || b.as_deref().map(stmt_uses_stdio).unwrap_or(false)
+        }
+        Stmt::While(c, b) => expr_uses_stdio(c) || stmt_uses_stdio(b),
+        Stmt::For(i, c, st, b) => {
+            i.as_deref().map(stmt_uses_stdio).unwrap_or(false)
+                || c.as_ref().map(expr_uses_stdio).unwrap_or(false)
+                || st.as_ref().map(expr_uses_stdio).unwrap_or(false)
+                || stmt_uses_stdio(b)
+        }
+        Stmt::Return(e) => e.as_ref().map(expr_uses_stdio).unwrap_or(false),
+        _ => false,
     }
 }

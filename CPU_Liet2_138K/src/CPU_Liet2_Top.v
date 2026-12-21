@@ -50,9 +50,9 @@
     wire jump_byte_mode;
     // ISR：向量配置 + 硬件栈保存返回地址
     wire        isr_wr;
-    wire [4:0]  isr_cfg_id;
+    wire [7:0]  isr_cfg_id;
     wire [25:0] isr_cfg_vec;
-    wire [4:0]  isr_req_id;              // 当前定时器中断号
+    wire [7:0]  isr_req_id;              // 当前中断号（定时器通道上报）
     wire        isr_req;                 // 定时器中断请求
     wire        isr_jump;
     wire [31:0] isr_pc_next;
@@ -61,7 +61,7 @@
     wire        timer_wr;
     wire [31:0] timer_cfg;
     wire        timer_irq;
-    wire [4:0]  timer_irq_id;
+    wire [7:0]  timer_irq_id;
     wire [31:0] timer_pwm;               // 后续映射到 GPIO
     wire [4:0]  tmr_rd_ch;               // 定时器读出通道
     wire [1:0]  tmr_rd_sel;              // 定时器读出寄存器选择

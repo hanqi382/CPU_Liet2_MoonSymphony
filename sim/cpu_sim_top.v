@@ -58,12 +58,14 @@ module cpu_sim_top(
             4'd0:    imem_q = 32'h9000000A;  // cpumode CFG_CPU, 直比 + 时间功能区
             4'd1:    imem_q = 32'h90400008;  // cpumode CFG_TMR0_PER, 0x0008
             4'd2:    imem_q = 32'h90500004;  // cpumode CFG_TMR0_DUTY, 0x0004
-            4'd3:    imem_q = 32'h90C08005;  // cpumode CFG_TMR0_ISR, 使能 + ID 5
-            4'd4:    imem_q = 32'h9025000C;  // cpumode CFG_ISR, 5, 入口 0x0C
-            4'd5:    imem_q = 32'h34100000;  // mov  r1, 0
-            4'd6:    imem_q = 32'h34200001;  // mov  r2, 1
-            4'd7:    imem_q = 32'h24110200;  // add  r1, r1, r2
-            4'd8:    imem_q = 32'h58000007;  // jmp  w7
+            4'd3:    imem_q = 32'h90C080C8;  // cpumode CFG_TMR0_ISR, 使能 + ID 200
+            4'd4:    imem_q = 32'h341000C8;  // mov  r1, 200
+            4'd5:    imem_q = 32'h80110000;  // cpumode CFG_ISR_ID, r1 → 影子号 200
+            4'd6:    imem_q = 32'h9030000C;  // cpumode CFG_ISR_VEC, [0x0C] → 向量 200 = 0x0C
+            4'd7:    imem_q = 32'h34100000;  // mov  r1, 0
+            4'd8:    imem_q = 32'h34200001;  // mov  r2, 1
+            4'd9:    imem_q = 32'h24110200;  // add  r1, r1, r2
+            4'd10:   imem_q = 32'h58000009;  // jmp  w9
             4'd12:   imem_q = 32'h24330200;  // add  r3, r3, r2  (ISR)
             4'd13:   imem_q = 32'h6B000000;  // ret
             default: imem_q = 32'hE0000000;  // NOP
@@ -173,7 +175,7 @@ module cpu_sim_top(
     RegFiles RegFiles_inst(
         .clk(clk),
         .rst(rst_int),
-        .Write_EN(1'b1 & ~JUMP_MODE),
+        .Write_EN(1'b1 & ~JUMP_MODE & ~CPU_Mode_cfg),
         .Write_Address(Destination),
         .Write_Data(WR_BUS),
         .RDA_EN(1'b1),
@@ -189,7 +191,7 @@ module cpu_sim_top(
     wire        cond_direct_mode;
     wire        jump_byte_mode;
     wire        isr_wr;
-    wire [4:0]  isr_cfg_id;
+    wire [7:0]  isr_cfg_id;
     wire [25:0] isr_cfg_vec;
     wire        timer_wr;
     wire [31:0] timer_cfg;
@@ -222,7 +224,7 @@ module cpu_sim_top(
 
     // 定时器：32 通道，本仿真只用通道 0，读出固定选通道 0 计数器
     wire        timer_irq;
-    wire [4:0]  timer_irq_id;
+    wire [7:0]  timer_irq_id;
     wire [31:0] timer_pwm;
     wire [15:0] tmr_rd_data;
 
@@ -234,7 +236,7 @@ module cpu_sim_top(
 
     // 中断线（与顶层一致：定时器请求 → ISR，ISR 跳转即中断响应 ack）
     wire        isr_req    = timer_irq;
-    wire [4:0]  isr_req_id = timer_irq_id;
+    wire [7:0]  isr_req_id = timer_irq_id;
     wire        timer_ack  = isr_jump;
 
     timer timer_inst(

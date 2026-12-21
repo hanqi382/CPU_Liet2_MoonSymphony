@@ -53,7 +53,7 @@ CPU_Liet2_138K/
 │       ├── RegFile.v             # 寄存器文件 (16×32bit)
 │       ├── COND.v                # 条件判断/跳转模块
 │       ├── CPU_MODE.v            # cpumode 配置区（CPU 功能位 / ISR 向量 / 定时器）
-│       ├── ISR.v                 # 中断控制器（32 项向量表 + 压栈返回地址）
+│       ├── ISR.v                 # 中断控制器（256 项向量表 + 压栈返回地址）
 │       ├── Timer/                # 定时器子系统
 │       │   ├── LSE.v             # sys_clk 分频 → 32.768kHz 时基
 │       │   └── Timer.v           # 32 通道（周期/占空比/中断使能）
@@ -194,7 +194,7 @@ graph TB
         subgraph TMR["定时器 / 中断"]
             LSE["LSE 分频器<br/>sys_clk ÷ 824 → 32.768kHz"]
             TIMER["Timer 32 通道<br/>周期 / 占空比 / 独立 ISR 使能 + ISR_ID"]
-            ISR["isr 中断控制器<br/>32 项向量表 · 请求上升沿触发"]
+            ISR["isr 中断控制器<br/>256 项向量表 · 请求上升沿触发"]
         end
 
         subgraph WB["写回阶段"]
@@ -336,14 +336,14 @@ instr = ((0x50 | cond) << 24) | (rB << 20) | (rA << 16) | target
 | ADDR     | 名称（ISA 别名）                       | 参数         | 作用                                                      |
 | -------- | -------------------------------- | ---------- | ------------------------------------------------------- |
 | 0        | `CFG_CPU`                        | —          | CPU 功能位：`bit1` COND 直比、`bit2` 跳转字节地址、`bit3` **时间功能区使能** |
-| 1        | —                                | —          | 预留（暂不分配）                                                |
-| 2        | `CFG_ISR`                        | 中断号 `ArgA` | 立即数形式写向量表：`[入口字地址]`                                     |
-| 3        | `CFG_ISR_R`                      | —          | 寄存器形式：`{中断号, 入口字地址}` 由寄存器给出                             |
+| 1        | `CFG_ISR_ID`                     | —          | **影子中断号**：`Data` 整块存入，供 ADDR=3 提交时取低 8 位做表索引            |
+| 2        | `CFG_ISR`                        | 中断号 `ArgA` | 一条指令形式：中断号 `0~15`，`[入口字地址]`                              |
+| 3        | `CFG_ISR_VEC`                    | —          | 提交形式：中断号取 `CFG_ISR_ID` 的影子值，`Data[25:0]`=入口字地址            |
 | 4 / 5    | `CFG_TMR0_PER` / `CFG_TMR0_DUTY` | 通道 0\~7    | 通道 0\~7 的周期 / 占空比                                       |
 | 6 / 7    | `CFG_TMR1_PER` / `CFG_TMR1_DUTY` | 通道 8\~15   | 通道 8\~15 的周期 / 占空比                                      |
 | 8 / 9    | `CFG_TMR2_*`                     | 通道 16\~23  | 同上                                                      |
 | 10 / 11  | `CFG_TMR3_*`                     | 通道 24\~31  | 同上                                                      |
-| 12 \~ 15 | `CFG_TMR0_ISR` ~ `CFG_TMR3_ISR`  | 通道分组       | 中断设置：`bit15` 使能、`bit[4:0]` ISR\_ID                      |
+| 12 \~ 15 | `CFG_TMR0_ISR` ~ `CFG_TMR3_ISR`  | 通道分组       | 中断设置：`bit15` 使能、`bit[7:0]` ISR\_ID（0\~255）                |
 
 - 复位后 `time_en=0`，**ADDR 4\~15 全部忽略**，必须先 `cpumode CFG_CPU, [CPU_TIME_EN]` 才生效（只门控配置写，不停止已运行的定时器）
 - 定时器配置字：`{通道[31:27], 寄存器[26:25], 9'b0, 值[15:0]}`，寄存器 `00`=周期、`01`=占空比、`10`=中断设置
@@ -364,7 +364,7 @@ instr = ((0x50 | cond) << 24) | (rB << 20) | (rA << 16) | target
 #### 定时器（`src/Timer/Timer.v`）
 
 - **32 个通道**，每通道两个 16 位寄存器：周期计数器 `per`、PWM 占空比 `dty`
-- 每通道独立中断配置：`isr_en`（使能）+ `isr_id[4:0]`（上报的中断号）
+- 每通道独立中断配置：`isr_en`（使能）+ `isr_id[7:0]`（上报的中断号，0\~255）
 - 时基来自 `LSE`（`src/Timer/LSE.v`）：`sys_clk ÷ 824` → **32.768 kHz**，50% 占空比
 - 计数在 `lse_clk` 域，边沿经 `sync[2:0]` 两级同步 + 边沿检测后，在 `sys_clk` 域置 `pend[ch]`
 - 仲裁：最低通道优先，`irq` 电平 + `irq_id` 上报；`timer_ack`（= ISR 跳转）清 `pend[ch_sel]`
@@ -385,9 +385,25 @@ ret                → 弹栈返回
 timer_ack = isr_jump → 清 pend
 ```
 
-- 向量表 32 项，`cpumode CFG_ISR, <id>, [入口字地址]` 写入
+- 向量表 **256 项**，两种写入口的方式：
+
+| 方式 | 写法 | 可用中断号 | 说明 |
+| --- | --- | --- | --- |
+| 一条指令 | `cpumode CFG_ISR, 5, [入口字地址]` | `0~15` | 中断号只能放 `ArgA[3:0]` |
+| 号址分离（推荐） | `cpumode CFG_ISR_ID, r1` → `cpumode CFG_ISR_VEC, [入口字地址]` | `0~255` | 中断号用完整 32 位寄存器传，不与地址挤同一个值 |
+
+```asm
+; 号 200 → 入口 0x300
+mov  r1, 200
+cpumode CFG_ISR_ID, r1       ; ADDR=1 写影子中断号
+cpumode CFG_ISR_VEC, [0x300] ; ADDR=3 提交入口地址
+; 定时器侧同样写 200
+cpumode CFG_TMR0_ISR, 0, [TMR_ISR_EN | 200]
+```
+
 - 入口地址范围 `0x000~0x3FF`（DPB 指令区）；`.bin` 必须用 NOP 填到该地址，否则 SD 上那块还是旧内容
 - 中断服务程序里 `push/pop` 需自行保存现场，硬件只压返回地址
+- 实际能挂多少个 ISR 取决于入口代码放在哪：DPB 只有 1024 字，装满后其余入口要放 DDR3（响应会慢几拍）
 
 #### 定时器计数器回读
 
@@ -398,7 +414,7 @@ timer_ack = isr_jump → 清 pend
 | `TMR_SEL=00` | 当前计数 `cnt[ch]`     |
 | `TMR_SEL=01` | 周期 `per[ch]`       |
 | `TMR_SEL=10` | 占空比 `dty[ch]`      |
-| `TMR_SEL=11` | `{isr_en, isr_id}` |
+| `TMR_SEL=11` | `{isr_en, 7'b0, isr_id[7:0]}`（`bit15` 使能，`bit[7:0]` 中断号） |
 
 ```asm
 tmr_rd r4, 0b000001          ; 读通道 0 的计数
@@ -609,8 +625,8 @@ DDR 故障定位决策表：
 - [x] **启动后延迟 16 拍释放复位**（`boot_hold_cnt`），修首条指令写回丢失
 - [x] **32 通道定时器**（`Timer.v`，每通道 16 位周期计数器 + 16 位 PWM 占空比）
 - [x] **LSE 时基**（`LSE.v`，`sys_clk ÷ 824` → 32.768 kHz，Timer 内部两级同步保留）
-- [x] **中断系统**（`isr.v` 32 项向量表 + 硬件栈返回地址，`ret` 返回；`cpumode CFG_ISR` 配置）
-- [x] **每通道独立中断**（`isr_en` + `isr_id` 独立配置，仲裁最低通道优先）
+- [x] **中断系统**（`isr.v` 256 项向量表 + 硬件栈返回地址，`ret` 返回；`cpumode CFG_ISR_ID/CFG_ISR_VEC` 配置）
+- [x] **每通道独立中断**（`isr_en` + `isr_id[7:0]` 独立配置，仲裁最低通道优先）
 - [x] **时间功能区使能位**（`CPU_TIME_EN`，ADDR 4\~15 统一门控）
 - [x] **定时器寄存器回读**（`tmr_rd`，读 `cnt / per / dty / {isr_en,isr_id}`）
 
@@ -627,7 +643,7 @@ DDR 故障定位决策表：
 
 - [ ] 完整的异常处理
 - [ ] `timer_pwm[31:0]` 映射到 GPIO 输出
-- [ ] SYS\_CLK 域时基定时器（复用 ADDR=1 空位）
+- [ ] SYS\_CLK 域时基定时器（可复用 ADDR=1 之外的扩展配置区）
 - [ ] 扩展指令集
 
 ### 修复记录（138K DDR bring-up）
@@ -649,6 +665,7 @@ DDR 故障定位决策表：
 | 屏幕多行文字挤成一行                        | `char_display` 只在 DPB 内容里遇到 `0x0A` 才换行，程序从没写过换行符                                                                                         | 每行末尾写 `0x0A`；显示区为 DPB `0x00~0xFF`（共 8 行 × 128 列）                                     |
 | 定时器中断周期比配置值快                      | 按视频帧估算约 0.27 s（配置 0.5 s），与 50/27 比例吻合，疑板上晶振为 50 MHz                                                                                      | 待用 GAO 量 `lse_clk` 确认后把 `LSE.v` 的 `DIV` 改为 1526                                      |
 | **中断返回后跳过一条指令**                   | `ISR.v` 压栈用 `pc_now+1`，但 `PC_ADDR` 在中断那一拍已经指向下一条（正在执行的指令是 `PC_ADDR-1`），多 +1 就跳过了被打断指令的下一条；仿真里 `ret` 之后 `jmp` 被跳过，PC 顺着 NOP 走进 ISR 造成重复进入 | `push_data = pc_now`（`jump_byte_mode` 时 `pc_now<<2`），`iverilog` 复现/验证：每次中断 `r3` 只 +1 |
+| **`cpumode` 顺带清掉一个寄存器**           | `Write_EN = reg_wr_en & ~JUMP_MODE` 未排除 CFG 模式，而 CFG 指令的 `Dest` 是配置区号；ALU `EN=0` 时 `Result=0`，于是配置指令把 `Dest` 指向的寄存器清 0（ADDR=2 清 `r2`、ADDR=3 清 `r3`、ADDR=4 清 `r4`、ADDR=15 清 `r15`） | `Write_EN` 增加 `& ~CPU_Mode_cfg`；仿真中 `r2` 保持为 1 验证 |
 
 > 最后一项用 iverilog 行为级仿真（给 Gowin DDR3 IP 写 stub 模型）复现并定位，修复后 T1–T5（读写、部分字掩码、未写地址、DDR 取指）全部 PASS。
 

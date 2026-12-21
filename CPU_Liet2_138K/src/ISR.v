@@ -3,9 +3,9 @@ module isr(
     input rst,                     // 硬件复位，高有效
     input EN,                      // 模块使能
     input isr_j,                   // 中断请求，上升沿触发
-    input [4:0] isr_id,            // 请求中断号
+    input [7:0] isr_id,            // 请求中断号
     input isr_w,                   // 配置写使能（cpumode ADDR=2/3）
-    input [4:0] cfg_id,            // 配置中断号
+    input [7:0] cfg_id,            // 配置中断号
     input [25:0] cfg_vec,          // 配置入口字地址
     input jump_byte_mode,          // 1: PC 入口需要字节地址（与 CALL 返回地址一致）
     input [31:0] pc_now,           // 中断点 PC（已指向被打断指令的下一条）
@@ -15,12 +15,17 @@ module isr(
     output reg PUSH,               // 压栈使能，送硬件 Stack
     output reg [31:0] push_data    // 压栈数据：中断返回地址
 );
-    localparam ISR_NUM = 32;
+    localparam ISR_NUM = 256;
     reg [31:0] isr_vec [0:ISR_NUM-1];   // 向量表：isr_id -> 中断入口字地址
     reg isr_j_d;                        // 中断请求上一拍，用于取上升沿
+    integer vi;                         // 复位时逐项清零用
 
     always @(posedge clk or posedge rst) begin
         if (rst) begin
+            // 整表复位：既让未配置项跳到 0，也强制该表用寄存器实现（组合读）。
+            // 不做复位时，256 项会被综合成 BSRAM，读延迟变 1 拍，pc_next 取到错值导致 PC 跑飞。
+            for (vi = 0; vi < ISR_NUM; vi = vi + 1)
+                isr_vec[vi] <= 32'b0;
             pc_next   <= 32'b0;
             jump      <= 1'b0;
             PUSH      <= 1'b0;

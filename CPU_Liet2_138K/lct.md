@@ -34,13 +34,13 @@ graph TB
         end
 
         subgraph CFG["CPU 配置 cpumode (Mode=100)"]
-            CMODE["cpu_modereg 配置寄存器<br/>ADDR=0 CPU 功能位 (bit1 直比 / bit2 跳转字节 / bit3 时间使能)<br/>ADDR=2,3 ISR 向量表  ADDR=4~15 定时器"]
+            CMODE["cpu_modereg 配置寄存器<br/>ADDR=0 CPU 功能位 (bit1 直比 / bit2 跳转字节 / bit3 时间使能)<br/>ADDR=1 影子中断号  ADDR=2/3 ISR 向量表  ADDR=4~15 定时器"]
         end
 
         subgraph TMRSYS["定时器 / 中断（新增）"]
             LSE["LSE 分频器<br/>sys_clk ÷ 824 → 32.768kHz"]
             TIMER["Timer 32 通道<br/>per / dty / isr_en / isr_id"]
-            ISR["isr 中断控制器<br/>向量表 32 项"]
+            ISR["isr 中断控制器<br/>向量表 256 项（号 0~255）"]
         end
 
         subgraph MEMIO["存储与外设"]
@@ -291,7 +291,7 @@ graph LR
 graph TB
     C0["cpumode CFG_CPU [CPU_TIME_EN]<br/>时间功能区使能"] --> C1["cpumode CFG_TMR0_PER / DUTY<br/>写 per / dty"]
     C1 --> C2["cpumode CFG_TMR0_ISR<br/>{使能, ISR_ID}"]
-    C2 --> C3["cpumode CFG_ISR, id, [入口]<br/>写向量表"]
+    C2 --> C3["cpumode CFG_ISR_ID, r1 + CFG_ISR_VEC, [入口]<br/>号址分离写向量表（号 0~255）<br/>或一条指令 CFG_ISR, id(0~15), [入口]"]
 
     C3 --> T0["LSE 域: cnt 从 0 数到 per<br/>每 LSE 拍 cnt+1"]
     T0 --> T1["cnt 到顶 → tick_t 翻转"]

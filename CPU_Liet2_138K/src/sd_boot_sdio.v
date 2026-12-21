@@ -42,7 +42,7 @@ module sd_boot_sdio(
 );
     assign dbg_st = st;
 
-    parameter NUM_SECTORS = 6'd64;   // 64 sectors = 32KB (first 4KB -> DPB, rest -> DDR)
+    parameter NUM_SECTORS = 6'd8;   // 64 sectors = 32KB (first 4KB -> DPB, rest -> DDR)
 
     // === 上电自复位 (POR) ===
     reg [7:0] por_cnt = 8'd0;
@@ -96,9 +96,16 @@ module sd_boot_sdio(
                 if (card_type != 2'd0 && (ddr_calib_done || calib_cnt == 28'd50_000_000)) begin
                     sector<=0; to_cnt<=0; st<=B_READ;
                 end
-                else if (to_cnt==28'd50_000_000) begin   // 1s no card
-                    if (retry_cnt >= 4'd1) st<=B_FAIL;
-                    else begin rdr_reset<=1; rst_cnt<=0; st<=B_RST; end
+                // SD 卡初始化(ACMD41 轮询)可能超过 1s。超时后绝不能再复位 sd_reader,
+                // 否则每次都把它从初始化中途推倒重来, 永远等不到 card_type 置位,
+                // 表现为加载失败但屏幕仍显示 SD:8(读卡器已就绪)。
+                // 改为原地继续等, 累计 3 个 5s 窗口仍未就绪才判失败。
+                else if (to_cnt==28'd250_000_000) begin   // 5s 仍未就绪
+                    if (retry_cnt >= 4'd3) st<=B_FAIL;
+                    else begin
+                        to_cnt<=28'd0;
+                        retry_cnt<=retry_cnt+4'd1;
+                    end
                 end
             end
             B_RST: begin
@@ -110,6 +117,8 @@ module sd_boot_sdio(
                 end
             end
             B_FAIL: begin
+                // 卡不在/加载失败时仍释放 CPU：保持 cpu_hold=1 会让屏幕完全空白,
+                // 无法区分"加载失败"和"程序没输出"。释放后 PC 空转, 屏幕上 SD:/BDON: 可辅助判断。
                 rstart<=0; rdr_reset<=0;
                 cpu_hold<=0; boot_done<=1;
                 st<=B_DONE;

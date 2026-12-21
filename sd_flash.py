@@ -1,14 +1,20 @@
 r"""
 刷 bin 到 SD 卡 LBA0 (裸写物理盘, 无文件系统)
-必须以管理员权限运行!
+非管理员运行时自动弹 UAC 提权，并把烧录结果回显到当前终端。
 
-用法 (管理员 PowerShell):
-  cd f:\project\FPGA\CPU_Liet2_138K
+用法:
   python sd_flash.py            # 默认刷 ASM\sdboot.bin
   python sd_flash.py other.bin  # 刷指定 bin
 """
-import os, sys, ctypes
+import os, sys, ctypes, subprocess
 from ctypes import wintypes
+
+# 让输出用 UTF-8，避免 CLion/ninja 终端中文乱码
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except Exception:
+    pass
 
 BIN = r"f:\project\FPGA\CPU_Liet2_138K\ASM\sdboot.bin"
 PHY = r"\\.\PhysicalDrive3"    # SD 卡号 (Get-Disk 确认, FriendlyName=Mass Storage Device)
@@ -22,8 +28,6 @@ FILE_SHARE_READ  = 0x00000001
 FILE_SHARE_WRITE = 0x00000002
 OPEN_EXISTING = 3
 FILE_ATTRIBUTE_NORMAL = 0x80
-FILE_FLAG_NO_BUFFERING = 0x20000000
-FILE_FLAG_WRITE_THROUGH = 0x80000000
 INVALID_HANDLE_VALUE = ctypes.c_void_p(-1).value
 
 kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -39,11 +43,77 @@ CloseHandle = kernel32.CloseHandle
 CloseHandle.restype = wintypes.BOOL
 CloseHandle.argtypes = [wintypes.HANDLE]
 
+LOG_FLAG = "--sdflash-log"
+
+
+def is_admin():
+    try:
+        return ctypes.windll.shell32.IsUserAnAdmin() != 0
+    except Exception:
+        return False
+
+
+def redirect_to_log(log_path):
+    """把 stdout/stderr 重定向到日志文件（UTF-8），供提权子进程使用。"""
+    class _Tee:
+        def __init__(self, f):
+            self.f = f
+
+        def write(self, s):
+            self.f.write(s)
+            self.f.flush()
+
+        def flush(self):
+            self.f.flush()
+
+    f = open(log_path, "w", encoding="utf-8")
+    sys.stdout = _Tee(f)
+    sys.stderr = _Tee(f)
+
+
+def elevate():
+    """非管理员时用 PowerShell 提权重启自身并等待，回显日志。返回烧录是否成功。"""
+    script = os.path.abspath(sys.argv[0])
+    base = os.path.dirname(script)
+    log = os.path.join(base, "_flash_log.txt")
+    ps1 = os.path.join(base, "_flash_elevate.ps1")
+
+    # 管理员子进程命令行：python <脚本> <参数> <LOG_FLAG>=<日志>
+    child_argv = [sys.executable, script] + sys.argv[1:] + [LOG_FLAG + "=" + log]
+    cmdline = "& " + subprocess.list2cmdline(child_argv)
+    with open(ps1, "w", encoding="utf-8-sig") as f:
+        f.write(cmdline + "\n")
+
+    # 用 Start-Process -Verb RunAs -Wait 执行该 ps1（触发 UAC）
+    ps1_fwd = ps1.replace("\\", "/")
+    inner = ("Start-Process -Verb RunAs -Wait -FilePath 'powershell' "
+             "-ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',"
+             f"'{ps1_fwd}'")
+    subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                    "-Command", inner])
+
+    ok = False
+    if os.path.isfile(log):
+        text = open(log, encoding="utf-8", errors="replace").read()
+        sys.stdout.write(text)
+        ok = "[OK] 写入" in text
+    else:
+        print("[X] 未获取到提权进程输出（UAC 可能被取消）")
+    for p in (ps1, log):
+        try:
+            os.remove(p)
+        except OSError:
+            pass
+    return ok
+
+
 def main():
-    bin_path = sys.argv[1] if len(sys.argv) > 1 else BIN
+    # 去掉 LOG_FLAG 参数后按位置取参数
+    args = [a for a in sys.argv[1:] if not a.startswith(LOG_FLAG)]
+    bin_path = args[0] if len(args) > 0 else BIN
     # 第4个参数: 可直接写盘号(3) 或完整路径(\\.\PhysicalDrive3)
-    if len(sys.argv) > 3:
-        a = sys.argv[3]
+    if len(args) > 2:
+        a = args[2]
         phy = a if a.startswith("\\\\.\\") else rf"\\.\PhysicalDrive{int(a)}"
     else:
         phy = PHY
@@ -55,7 +125,7 @@ def main():
 
     # 扇区数: 命令行指定 > 自动按大小取整 > 默认 8
     auto = max(NUM_SECTORS, (len(data) + SECTOR_SIZE - 1) // SECTOR_SIZE)
-    nsec = int(sys.argv[2]) if len(sys.argv) > 2 else auto
+    nsec = int(args[1]) if len(args) > 1 else auto
     total = SECTOR_SIZE * nsec
     if len(data) > total:
         print(f"[X] bin 太大 ({len(data)} > {total}), 减小程序或增大扇区数")
@@ -83,7 +153,6 @@ def main():
 
     try:
         written = wintypes.DWORD(0)
-        # 用 ctypes 缓冲区, 4096 字节已扇区对齐
         cbuf = (ctypes.c_ubyte * len(buf)).from_buffer_copy(buf)
         ok = WriteFile(h, cbuf, len(buf), ctypes.byref(written), None)
         if not ok:
@@ -92,7 +161,7 @@ def main():
             sys.exit(1)
         print(f"[OK] 写入 {written.value} 字节")
 
-        # ---- 回读校验: 确认卡里真的是这份 bin ----
+        # 回读校验
         ReadFile = kernel32.ReadFile
         ReadFile.restype = wintypes.BOOL
         ReadFile.argtypes = [wintypes.HANDLE, ctypes.c_void_p, wintypes.DWORD,
@@ -101,7 +170,7 @@ def main():
         SetFilePointer.restype = wintypes.DWORD
         SetFilePointer.argtypes = [wintypes.HANDLE, wintypes.LONG,
                                    ctypes.POINTER(wintypes.LONG), wintypes.DWORD]
-        SetFilePointer(h, 0, None, 0)   # FILE_BEGIN
+        SetFilePointer(h, 0, None, 0)
         rbuf = (ctypes.c_ubyte * len(buf))()
         rgot = wintypes.DWORD(0)
         ReadFile(h, rbuf, len(buf), ctypes.byref(rgot), None)
@@ -115,5 +184,14 @@ def main():
     finally:
         CloseHandle(h)
 
+
 if __name__ == "__main__":
+    # 提权子进程：把输出写入日志
+    for a in sys.argv:
+        if a.startswith(LOG_FLAG + "="):
+            redirect_to_log(a[len(LOG_FLAG) + 1:])
+            break
+    if os.name == "nt" and not is_admin():
+        print("[!] 需要管理员权限写入 SD 卡，正在请求 UAC 提权（请点“是”）...")
+        sys.exit(0 if elevate() else 1)
     main()
